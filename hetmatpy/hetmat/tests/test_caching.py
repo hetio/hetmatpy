@@ -77,3 +77,21 @@ def test_path_count_priority_cache(tmpdir, allocate_GB):
 def test_get_matrix_size(sparse_format):
     matrix = scipy.sparse.identity(5, format=sparse_format)
     assert hetmatpy.hetmat.caching.get_matrix_size(matrix) >= matrix.data.nbytes
+
+
+def test_approximate_dwpc_is_not_cached(tmpdir):
+    """
+    An exact request must not return the result of an approximate one.
+    """
+    hetmat = get_graph("disease-gene-example", hetmat=True, directory=tmpdir)
+    metapath = hetmat.metagraph.metapath_from_abbrev("GiGiGiGiG")
+    _, _, exact = hetmatpy.degree_weight.dwpc(hetmat, metapath, damping=0)
+    hetmat.path_counts_cache = hetmatpy.hetmat.caching.PathCountPriorityCache(
+        hetmat, allocate_GB=0.1
+    )
+    _, _, approx = hetmatpy.degree_weight.dwpc(
+        hetmat, metapath, damping=0, approx_ok=True
+    )
+    assert abs(approx - exact).max() > 0
+    _, _, matrix = hetmatpy.degree_weight.dwpc(hetmat, metapath, damping=0)
+    assert abs(matrix - exact).max() == 0
