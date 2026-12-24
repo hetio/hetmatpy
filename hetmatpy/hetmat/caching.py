@@ -101,7 +101,6 @@ class PathCountCache:
         caches anything. Override this method in a subclass to enable setting
         the cache.
         """
-        pass
 
     def get_stats(self):
         """
@@ -161,7 +160,7 @@ class PathCountPriorityCache(PathCountCache):
         Return a str with formatted stats about cache operations
         """
         stats_str = super().get_stats()
-        stats_str += f"\n  {self.current_B / self.bytes_per_gigabyte:.2f} GB in use of {self.allocate_B / self.bytes_per_gigabyte:.2f} GB allocated"  # noqa: E501
+        stats_str += f"\n  {self.current_B / self.bytes_per_gigabyte:.2f} GB in use of {self.allocate_B / self.bytes_per_gigabyte:.2f} GB allocated"
         return stats_str
 
 
@@ -177,7 +176,7 @@ def get_matrix_size(matrix):
         scipy.sparse.isspmatrix_csc(matrix)
         or scipy.sparse.isspmatrix_csr(matrix)
         or scipy.sparse.isspmatrix_bsr(matrix)
-    ):  # noqa: E501
+    ):
         return matrix.data.nbytes + matrix.indptr.nbytes + matrix.indices.nbytes
     if scipy.sparse.isparse(matrix):
         # Estimate size based on number of nonzeros for remaining sparse types

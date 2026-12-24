@@ -178,7 +178,6 @@ compression_extension = {
 
 
 class HetMat:
-
     # Supported formats for nodes files
     nodes_formats = {
         "tsv",
@@ -226,7 +225,7 @@ class HetMat:
                 directory.mkdir()
 
     @property
-    @functools.lru_cache()
+    @functools.lru_cache
     def permutations(self):
         """
         Return a dictionary of permutation name to permutation directory.
@@ -309,7 +308,7 @@ class HetMat:
         return pandas.concat(stat_dfs)
 
     @property
-    @functools.lru_cache()
+    @functools.lru_cache
     def metagraph(self):
         """
         HetMat.metagraph is a cached property. Hence reading the metagraph from
@@ -387,7 +386,7 @@ class HetMat:
         )
         return path
 
-    @functools.lru_cache()
+    @functools.lru_cache
     def get_node_identifiers(self, metanode):
         """
         Returns a list of node identifiers for a metapath
@@ -396,7 +395,7 @@ class HetMat:
         node_df = pandas.read_csv(path, sep="\t")
         return list(node_df["identifier"])
 
-    @functools.lru_cache()
+    @functools.lru_cache
     def count_nodes(self, metanode):
         nodes = self.get_node_identifiers(metanode)
         return len(nodes)
@@ -406,7 +405,7 @@ class HetMat:
         metaedge,
         dtype=None,
         dense_threshold=None,
-        file_formats=["sparse.npz", "npy"],
+        file_formats=("sparse.npz", "npy"),
     ):
         """
         file_formats sets the precedence of which file to read in
@@ -433,7 +432,7 @@ class HetMat:
         return row_ids, col_ids, matrix
 
     def read_path_counts(
-        self, metapath, metric, damping, file_formats=["sparse.npz", "npy"]
+        self, metapath, metric, damping, file_formats=("sparse.npz", "npy")
     ):
         """
         Read matrix with values of a path-count-based metric. Attempts to

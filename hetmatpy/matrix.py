@@ -39,7 +39,7 @@ def normalize(matrix, vector, axis, damping_exponent):
     Normalize a 2D numpy.ndarray.
 
     Parameters
-    ==========
+    ----------
     matrix : numpy.ndarray or scipy.sparse
     vector : numpy.ndarray
         Vector used for row or column normalization of matrix.
@@ -57,7 +57,7 @@ def normalize(matrix, vector, axis, damping_exponent):
     vector[numpy.isinf(vector)] = 0
     vector = scipy.sparse.diags(vector)
     if axis == "rows":
-        # equivalent to `vector @ matrix` but returns scipy.sparse.csc not scipy.sparse.csr  # noqa: E501
+        # equivalent to `vector @ matrix` but returns scipy.sparse.csc not scipy.sparse.csr
         matrix = (matrix.transpose() @ vector).transpose()
     else:
         matrix = matrix @ vector
@@ -72,8 +72,8 @@ def copy_array(matrix, copy=True, dtype=numpy.float64):
         assert numpy.isfinite(matrix).all()  # Checks NaN and Inf
     try:
         matrix[0, 0]  # Checks that there is a value in the matrix
-    except IndexError:
-        raise AssertionError("Array may have empty rows")
+    except IndexError as error:
+        raise AssertionError("Array may have empty rows") from error
 
     mat_type = type(matrix)
     if mat_type == numpy.ndarray:
@@ -83,7 +83,11 @@ def copy_array(matrix, copy=True, dtype=numpy.float64):
 
 
 def permute_matrix(
-    adjacency_matrix, directed=False, multiplier=10, excluded_pair_set=set(), seed=0
+    adjacency_matrix,
+    directed=False,
+    multiplier=10,
+    excluded_pair_set=frozenset(),
+    seed=0,
 ):
     """
     Perform a degree-preserving permutation on a given adjacency matrix. Assumes
