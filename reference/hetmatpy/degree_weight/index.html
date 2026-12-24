@@ -1231,7 +1231,14 @@ GbCrCrCrCrCbG -&gt; 'other'</p>
 <span class="normal">343</span>
 <span class="normal">344</span>
 <span class="normal">345</span>
-<span class="normal">346</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">categorize</span><span class="p">(</span><span class="n">metapath</span><span class="p">):</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">categorize</span><span class="p">(</span><span class="n">metapath</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns the classification of a given metapath as one of</span>
 <span class="sd">    a set of metapath types which we approach differently.</span>
@@ -1300,7 +1307,14 @@ GbCrCrCrCrCbG -&gt; 'other'</p>
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">grouped</span><span class="p">))</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">repeats_only</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">repeats_only</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
             <span class="k">return</span> <span class="s2">"BAAB"</span>
-    <span class="k">elif</span> <span class="n">repeats_only</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="p">(</span>
+        <span class="n">repeats_only</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">))</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span>
+        <span class="c1"># Each metanode outside of the middle group occurs once per side,</span>
+        <span class="c1"># which excludes ABAABA and AABBAA</span>
+        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">repeats_only</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">grouped</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">grouped</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">])</span>
+        <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">repeated</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="p">):</span>
         <span class="k">return</span> <span class="s2">"BAAB"</span>
     <span class="c1"># 6 node paths with 3x2 repeats</span>
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">repeated</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">metapath</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
@@ -2260,9 +2274,7 @@ appear only after early splits.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>hetmatpy/degree_weight.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">483</span>
-<span class="normal">484</span>
-<span class="normal">485</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">485</span>
 <span class="normal">486</span>
 <span class="normal">487</span>
 <span class="normal">488</span>
@@ -2288,7 +2300,9 @@ appear only after early splits.</p>
 <span class="normal">508</span>
 <span class="normal">509</span>
 <span class="normal">510</span>
-<span class="normal">511</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_all_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">):</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_all_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return all subsegments of a given metapath, including those segments that</span>
 <span class="sd">    appear only after early splits.</span>
@@ -2419,14 +2433,7 @@ element.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>hetmatpy/degree_weight.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">349</span>
-<span class="normal">350</span>
-<span class="normal">351</span>
-<span class="normal">352</span>
-<span class="normal">353</span>
-<span class="normal">354</span>
-<span class="normal">355</span>
-<span class="normal">356</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">356</span>
 <span class="normal">357</span>
 <span class="normal">358</span>
 <span class="normal">359</span>
@@ -2550,7 +2557,9 @@ element.</p>
 <span class="normal">477</span>
 <span class="normal">478</span>
 <span class="normal">479</span>
-<span class="normal">480</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">):</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Split a metapath into segments of recognized groups and non-repeated</span>
 <span class="sd">    nodes. Groups include BAAB, BABA, disjoint short- and long-repeats.</span>
@@ -2638,7 +2647,17 @@ element.</p>
         <span class="n">indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">simple_repeats</span><span class="p">,</span> <span class="n">seconds</span><span class="p">))</span>
         <span class="n">indices</span> <span class="o">=</span> <span class="n">add_head_tail</span><span class="p">(</span><span class="n">metapath</span><span class="p">,</span> <span class="n">indices</span><span class="p">)</span>
 
-    <span class="k">elif</span> <span class="n">category</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"BAAB"</span><span class="p">,</span> <span class="s2">"BABA"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">,</span> <span class="s2">"interior_complete_group"</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="n">category</span> <span class="o">==</span> <span class="s2">"interior_complete_group"</span><span class="p">:</span>
+        <span class="c1"># BABA where one segment contains an adjacent repeat, eg. ABCCAB.</span>
+        <span class="c1"># The category requires that all six nodes are repeats.</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">i</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">metanode</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">metanodes</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">metanode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">metanodes</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="p">:</span> <span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">metanodes</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="p">]</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">pairwise</span><span class="p">(</span><span class="n">indices</span><span class="p">))</span>
+
+    <span class="k">elif</span> <span class="n">category</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"BAAB"</span><span class="p">,</span> <span class="s2">"BABA"</span><span class="p">,</span> <span class="s2">"other"</span><span class="p">):</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">metanodes</span><span class="p">)</span>
         <span class="n">repeat_indices</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">metanodes</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="o">==</span> <span class="n">metanode</span><span class="p">]</span> <span class="k">for</span> <span class="n">metanode</span> <span class="ow">in</span> <span class="n">nodes</span>
@@ -2666,21 +2685,6 @@ element.</p>
     <span class="n">segments</span> <span class="o">=</span> <span class="p">[</span><span class="n">metapath</span><span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">:</span> <span class="n">i</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">]</span>
     <span class="n">segments</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">segments</span> <span class="k">if</span> <span class="n">i</span><span class="p">]</span>
     <span class="n">segments</span> <span class="o">=</span> <span class="p">[</span><span class="n">metagraph</span><span class="o">.</span><span class="n">get_metapath</span><span class="p">(</span><span class="n">metaedges</span><span class="p">)</span> <span class="k">for</span> <span class="n">metaedges</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">]</span>
-    <span class="c1"># eg: B CC ABA</span>
-    <span class="k">if</span> <span class="n">category</span> <span class="o">==</span> <span class="s2">"interior_complete_group"</span><span class="p">:</span>
-        <span class="n">segs</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">segments</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
-            <span class="k">if</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">source</span><span class="p">()</span> <span class="o">==</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">target</span><span class="p">():</span>
-                <span class="n">edges</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">edges</span> <span class="o">+</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">edges</span> <span class="o">+</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">edges</span>
-                <span class="n">segs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">metagraph</span><span class="o">.</span><span class="n">get_metapath</span><span class="p">(</span><span class="n">edges</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">v</span><span class="o">.</span><span class="n">source</span><span class="p">()</span> <span class="o">==</span> <span class="n">v</span><span class="o">.</span><span class="n">target</span><span class="p">():</span>
-                <span class="k">pass</span>
-            <span class="k">elif</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">source</span><span class="p">()</span> <span class="o">==</span> <span class="n">segments</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">target</span><span class="p">():</span>
-                <span class="k">pass</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">segs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
-        <span class="n">segs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-        <span class="n">segments</span> <span class="o">=</span> <span class="n">segs</span>
     <span class="k">return</span> <span class="n">segments</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2795,9 +2799,7 @@ For example, if False: [CbG, GbC] -&gt; [CbG, CbG], else no change.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>hetmatpy/degree_weight.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">514</span>
-<span class="normal">515</span>
-<span class="normal">516</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">516</span>
 <span class="normal">517</span>
 <span class="normal">518</span>
 <span class="normal">519</span>
@@ -2832,7 +2834,9 @@ For example, if False: [CbG, GbC] -&gt; [CbG, CbG], else no change.</p>
 <span class="normal">548</span>
 <span class="normal">549</span>
 <span class="normal">550</span>
-<span class="normal">551</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">order_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapaths</span><span class="p">,</span> <span class="n">store_inverses</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">order_segments</span><span class="p">(</span><span class="n">metagraph</span><span class="p">,</span> <span class="n">metapaths</span><span class="p">,</span> <span class="n">store_inverses</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Gives the frequencies of metapath segments that occur when computing DWPC.</span>
 <span class="sd">    In DWPC computation, metapaths are split a number of times for simpler computation.</span>
@@ -2892,13 +2896,13 @@ For example, if False: [CbG, GbC] -&gt; [CbG, CbG], else no change.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>hetmatpy/degree_weight.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">554</span>
-<span class="normal">555</span>
-<span class="normal">556</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">556</span>
 <span class="normal">557</span>
 <span class="normal">558</span>
 <span class="normal">559</span>
-<span class="normal">560</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">remove_diag</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">):</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">remove_diag</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Set the main diagonal of a square matrix to zeros."""</span>
     <span class="k">assert</span> <span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">mat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># must be square</span>
     <span class="k">if</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">mat</span><span class="p">):</span>
