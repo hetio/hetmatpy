@@ -115,6 +115,8 @@ def dwwc(
         dwwc method to use for computing DWWCs. If set to None, use
         module-level default (default_dwwc_method).
     """
+    # path_count_cache replaces None with the default method
+    assert dwwc_method is not None
     return dwwc_method(
         graph=graph,
         metapath=metapath,
@@ -776,6 +778,7 @@ def _dwpc_baba(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.floa
             seg_azb = segments[i + 2]
             seg_cda = segments[0] if i == 1 else None
             seg_bed = segments[-1] if segments[-1] != seg_azb else None
+    assert seg_axb is not None
     # Collect segment DWPC and corrections
     row_names, cols, axb = dwpc(
         graph, seg_axb, damping=damping, dense_threshold=dense_threshold, dtype=dtype

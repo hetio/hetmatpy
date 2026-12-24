@@ -151,8 +151,8 @@ def single_permutation_degree_group(permuted_hetmat, metapath, dwpc_mean, dampin
     (
         source_deg_to_ind,
         target_deg_to_ind,
-    ) = hetmatpy.degree_group.metapath_to_degree_dicts(permuted_hetmat, metapath)
-    row_generator = hetmatpy.degree_group.generate_degree_group_stats(
+    ) = metapath_to_degree_dicts(permuted_hetmat, metapath)
+    row_generator = generate_degree_group_stats(
         source_deg_to_ind, target_deg_to_ind, matrix, scale=True, scaler=dwpc_mean
     )
     degree_grouped_df = (
