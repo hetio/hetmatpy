@@ -967,7 +967,9 @@ def _node_to_children(
     return {"children": children, "history": history, "next_index": metapath_index + 1}
 
 
-def _dwpc_general_case(graph, metapath, damping=0, dtype=numpy.float64):
+def _dwpc_general_case(
+    graph, metapath, damping=0, dense_threshold=0, dtype=numpy.float64
+):
     """
     A slow but general function to compute the degree-weighted
     path count. Works by splitting the metapath at junctions
@@ -978,6 +980,9 @@ def _dwpc_general_case(graph, metapath, damping=0, dtype=numpy.float64):
     graph : hetnetpy.hetnet.Graph
     metapath : hetnetpy.hetnet.MetaPath
     damping : float
+    dense_threshold : float (0 <= dense_threshold <= 1)
+        sets the density threshold above which a sparse matrix will be
+        converted to a dense automatically.
     dtype : dtype object
     """
     dwpc_step = functools.partial(
@@ -1024,6 +1029,7 @@ def _dwpc_general_case(graph, metapath, damping=0, dtype=numpy.float64):
     else:
         dwpc_matrix = _degree_weight(adj, damping=damping, dtype=dtype)
     dwpc_matrix = numpy.array(dwpc_matrix, dtype=dtype)
+    dwpc_matrix = sparsify_or_densify(dwpc_matrix, dense_threshold)
     return start_nodes, fin_nodes, dwpc_matrix
 
 

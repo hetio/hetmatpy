@@ -3,8 +3,9 @@ import platform
 import hetnetpy.pathtools
 import numpy
 import pytest
+import scipy.sparse
 
-from hetmatpy.degree_weight import dwpc
+from hetmatpy.degree_weight import categorize, dwpc
 from hetmatpy.testing import get_graph
 
 
@@ -105,3 +106,52 @@ def test_path_traversal(metapath, hetmat, tmpdir):
     # Check matrix values match hetnetpy.pathtools
     assert pc_matrix[i, j] == len(paths)
     assert dwpc_matrix[i, j] == pytest.approx(hetnetpy_dwpc)
+
+
+@pytest.mark.parametrize("hetmat", [True, False])
+@pytest.mark.parametrize("dense_threshold", [0, 1])
+@pytest.mark.parametrize(
+    "metapath, category",
+    [
+        ("GaDaGiGiGiG", "long_repeat"),
+        ("GaDaGaDaG", "other"),
+        ("DaGiGaDaG", "other"),
+    ],
+)
+def test_general_case(metapath, category, dense_threshold, hetmat, tmp_path):
+    """
+    Compare metapaths without a specialized method to hetnetpy.pathtools
+    for every pair of nodes.
+    """
+    graph = get_graph("disease-gene-example")
+    graph_or_hetmat = graph
+    if hetmat:
+        graph_or_hetmat = get_graph(
+            "disease-gene-example", hetmat=True, directory=tmp_path
+        )
+    metapath = graph.metagraph.metapath_from_abbrev(metapath)
+    assert categorize(metapath) == category
+    rows, cols, matrix = dwpc(
+        graph_or_hetmat, metapath, damping=0.4, dense_threshold=dense_threshold
+    )
+    assert scipy.sparse.issparse(matrix) == bool(dense_threshold)
+    expected = [
+        [
+            hetnetpy.pathtools.DWPC(
+                hetnetpy.pathtools.paths_between(
+                    graph,
+                    source=(metapath.source().identifier, row),
+                    target=(metapath.target().identifier, col),
+                    metapath=metapath,
+                    duplicates=False,
+                ),
+                damping_exponent=0.4,
+            )
+            for col in cols
+        ]
+        for row in rows
+    ]
+    if dense_threshold:
+        matrix = matrix.toarray()
+    assert numpy.any(expected)
+    assert matrix == pytest.approx(numpy.array(expected))

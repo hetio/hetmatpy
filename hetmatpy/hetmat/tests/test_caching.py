@@ -1,4 +1,5 @@
 import pytest
+import scipy.sparse
 
 import hetmatpy.degree_weight
 import hetmatpy.hetmat.caching
@@ -70,3 +71,9 @@ def test_path_count_priority_cache(tmpdir, allocate_GB):
         assert cache.hits["disk"] == 0
         assert cache.hits["absent"] == 4
     print(cache.get_stats)
+
+
+@pytest.mark.parametrize("sparse_format", ["bsr", "coo", "csc", "csr", "dia"])
+def test_get_matrix_size(sparse_format):
+    matrix = scipy.sparse.identity(5, format=sparse_format)
+    assert hetmatpy.hetmat.caching.get_matrix_size(matrix) >= matrix.data.nbytes
