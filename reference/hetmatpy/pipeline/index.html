@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,86 +8,97 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Matrix implementations for hetnets and path-count-based measures">
       
+      
+      
+        <link rel="canonical" href="https://hetio.github.io/hetmatpy/reference/hetmatpy/pipeline/">
+      
+      
+      
+      
+        <link rel="prev" href="../matrix/">
+      
+      
+        <link rel="next" href="../testing/">
+      
+      
+        
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.2.4, mkdocs-material-7.3.0">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>Pipeline - hetmatpy</title>
+        <title>pipeline - hetmatpy</title>
       
-    
-    
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.8b42a75e.min.css">
-      
-        
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#4cae4f">
-        
-      
-    
     
     
       
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
       
-    
-    
-    
-    
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+      
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
 
     
     
   </head>
   
   
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="green" data-md-color-accent="lightgreen">
+    <body dir="ltr">
   
-    
-    <script>function __prefix(e){return new URL("../../..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#module-hetmatpypipeline" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
     </div>
     
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="hetmatpy" class="md-header__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -97,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Pipeline
+              pipeline
             
           </span>
         </div>
@@ -105,55 +118,37 @@
     </div>
     
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
+    
+    
       
-<div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
-        </button>
-      </nav>
       
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
+      
     
-    
-      <div class="md-header__source">
-        
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -176,26 +171,26 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="hetmatpy" class="md-nav__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     hetmatpy
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
     </div>
@@ -204,14 +199,25 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../.." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy: a Python 3 package for matrix operations of hetnets
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -219,173 +225,288 @@
     
       
       
-      
-
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../LICENSE/" class="md-nav__link">
-        License
-      </a>
-    </li>
-  
-
-    
-      
-      
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
               
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1" type="checkbox" id="__nav_3_1" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1">
-          Hetmatpy
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmatpy" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_1">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmatpy
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
+    
   
-    <li class="md-nav__item">
-      <a href="../degree_group/" class="md-nav__link">
-        Degree Group
-      </a>
-    </li>
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
+
+    
+  </span>
+  
   
 
-            
-          
-            
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
               
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../degree_weight/" class="md-nav__link">
-        Degree Weight
-      </a>
-    </li>
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
 
-            
-          
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
+                
+                  
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../diffusion/" class="md-nav__link">
-        Diffusion
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
   
   
   
     <li class="md-nav__item">
       <a href="../" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../degree_group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_group
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../degree_weight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_weight
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diffusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  diffusion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../matrix/" class="md-nav__link">
-        Matrix
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  matrix
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Pipeline
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pipeline
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
-        Pipeline
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pipeline
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -394,97 +515,117 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
-    Variables
+  <a href="#hetmatpy.pipeline.add_gamma_hurdle_to_dgp_df" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        add_gamma_hurdle_to_dgp_df
+      </span>
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#add_gamma_hurdle_to_dgp_df" class="md-nav__link">
-    add_gamma_hurdle_to_dgp_df
+  <a href="#hetmatpy.pipeline.calculate_empirical_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_empirical_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_empirical_p_value" class="md-nav__link">
-    calculate_empirical_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_gamma_hurdle_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_gamma_hurdle_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_gamma_hurdle_p_value" class="md-nav__link">
-    calculate_gamma_hurdle_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_p_value" class="md-nav__link">
-    calculate_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_sd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_sd
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_sd" class="md-nav__link">
-    calculate_sd
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.combine_dwpc_dgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        combine_dwpc_dgp
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#combine_dwpc_dgp" class="md-nav__link">
-    combine_dwpc_dgp
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.grouped_tsv_writer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        grouped_tsv_writer
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#grouped_tsv_writer" class="md-nav__link">
-    grouped_tsv_writer
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.grouper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        grouper
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#grouper" class="md-nav__link">
-    grouper
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.path_does_not_exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        path_does_not_exist
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#path_does_not_exist" class="md-nav__link">
-    path_does_not_exist
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.sd_is_positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sd_is_positive
+      </span>
+    </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sd_is_positive" class="md-nav__link">
-    sd_is_positive
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -495,120 +636,211 @@
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../testing/" class="md-nav__link">
-        Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  testing
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../xarray/" class="md-nav__link">
-        Xarray
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  xarray
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1_9" type="checkbox" id="__nav_3_1_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1_9">
-          Hetmat
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmat" data-md-level="3">
-        <label class="md-nav__title" for="__nav_3_1_9">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmat
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_9" >
+        
           
+          <label class="md-nav__link" for="__nav_2_1_9" id="__nav_2_1_9_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
+    
   
-    <li class="md-nav__item">
-      <a href="../hetmat/archive/" class="md-nav__link">
-        Archive
-      </a>
-    </li>
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
+
+    
+  </span>
+  
   
 
-            
-          
-            
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1_9">
+              <span class="md-nav__icon md-icon"></span>
               
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../hetmat/caching/" class="md-nav__link">
-        Caching
-      </a>
-    </li>
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
 
-            
-          
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../hetmat/" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmat
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hetmat/archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  archive
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hetmat/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  caching
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -623,9 +855,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -634,97 +881,117 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#variables" class="md-nav__link">
-    Variables
+  <a href="#hetmatpy.pipeline.add_gamma_hurdle_to_dgp_df" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        add_gamma_hurdle_to_dgp_df
+      </span>
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#add_gamma_hurdle_to_dgp_df" class="md-nav__link">
-    add_gamma_hurdle_to_dgp_df
+  <a href="#hetmatpy.pipeline.calculate_empirical_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_empirical_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_empirical_p_value" class="md-nav__link">
-    calculate_empirical_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_gamma_hurdle_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_gamma_hurdle_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_gamma_hurdle_p_value" class="md-nav__link">
-    calculate_gamma_hurdle_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_p_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_p_value
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_p_value" class="md-nav__link">
-    calculate_p_value
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.calculate_sd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calculate_sd
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#calculate_sd" class="md-nav__link">
-    calculate_sd
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.combine_dwpc_dgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        combine_dwpc_dgp
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#combine_dwpc_dgp" class="md-nav__link">
-    combine_dwpc_dgp
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.grouped_tsv_writer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        grouped_tsv_writer
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#grouped_tsv_writer" class="md-nav__link">
-    grouped_tsv_writer
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.grouper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        grouper
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#grouper" class="md-nav__link">
-    grouper
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.path_does_not_exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        path_does_not_exist
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#path_does_not_exist" class="md-nav__link">
-    path_does_not_exist
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.pipeline.sd_is_positive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sd_is_positive
+      </span>
+    </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#sd_is_positive" class="md-nav__link">
-    sd_is_positive
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -736,885 +1003,662 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
-                  <a href="https://github.com/hetio/hetmatpy/edit/main/reference/hetmatpy/pipeline.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                <h1 id="module-hetmatpypipeline">Module hetmatpy.pipeline</h1>
-<p>None</p>
-<p>None</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">itertools</span>
+                  
 
-<span class="kn">import</span> <span class="nn">numpy</span>
 
-<span class="kn">import</span> <span class="nn">pandas</span>
+<div class="doc doc-object doc-module">
 
-<span class="kn">import</span> <span class="nn">scipy.special</span>
 
-<span class="kn">import</span> <span class="nn">scipy.stats</span>
 
-<span class="kn">import</span> <span class="nn">hetmatpy.degree_group</span>
+<h1 id="hetmatpy.pipeline" class="doc doc-heading">
+            <code>hetmatpy.pipeline</code>
 
-<span class="kn">import</span> <span class="nn">hetmatpy.degree_weight</span>
 
-<span class="kn">import</span> <span class="nn">hetmatpy.hetmat</span>
+</h1>
 
-<span class="n">FLOAT_ERROR_TOLERANCE</span> <span class="o">=</span> <span class="mf">1e-5</span>
+    <div class="doc doc-contents first">
 
-<span class="k">def</span> <span class="nf">sd_is_positive</span><span class="p">(</span><span class="n">sd</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="sd">    Tests whether the standard deviation is greater than zero or if it is</span>
 
-<span class="sd">    zero/NaN/None</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">return</span> <span class="n">pandas</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">sd</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sd</span> <span class="o">&gt;</span> <span class="mi">0</span>
 
-<span class="k">def</span> <span class="nf">calculate_sd</span><span class="p">(</span><span class="n">sum_of_squares</span><span class="p">,</span> <span class="n">unsquared_sum</span><span class="p">,</span> <span class="n">number_nonzero</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
 
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.add_gamma_hurdle_to_dgp_df" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Edit a degree-grouped permutation dataframe to include gamma-hurdle
+distribution parameters.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Edit a degree-grouped permutation dataframe to include gamma-hurdle</span>
+<span class="sd">    distribution parameters.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Validate dgp_df</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">,</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"add_gamma_hurdle_to_dgp_df: dgp_df must be a pandas.DataFrame"</span>
+        <span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nnz"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"sum_of_squares"</span><span class="p">}</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">dgp_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"add_gamma_hurdle_to_dgp_df: "</span>
+            <span class="s2">"dgp_df missing the following required columns: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="c1"># Compute gamma-hurdle parameters</span>
+    <span class="c1"># to_numeric prevents ZeroDivisionError when nnz is an column with object dtype</span>
+    <span class="c1"># https://github.com/pandas-dev/pandas/issues/46292</span>
+    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span> <span class="o">/</span> <span class="n">pandas</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">[</span><span class="s2">"nnz"</span><span class="p">])</span>
+    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"sd_nz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[[</span><span class="s2">"sum_of_squares"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"nnz"</span><span class="p">]]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">calculate_sd</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">),</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+    <span class="p">)</span>
+    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">/</span> <span class="n">pandas</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">[</span><span class="s2">"sd_nz"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">*</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">dgp_df</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.calculate_empirical_p_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_empirical_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calculate p_value in cases where the gamma hurdle model won't work</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_empirical_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calculate p_value in cases where the gamma hurdle model won't work</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+        <span class="c1"># No paths exist between the given source and target nodes</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"nnz"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># No nonzero DWPCs are found in the permuted network, but paths are</span>
+        <span class="c1"># observed in the true network</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sd_is_positive</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"sd_nz"</span><span class="p">]):</span>
+        <span class="c1"># The DWPCs in the permuted network are identical</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"dwpc"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">+</span> <span class="n">FLOAT_ERROR_TOLERANCE</span><span class="p">:</span>
+            <span class="c1"># The DWPC you found in the true network is smaller than or equal</span>
+            <span class="c1"># to those in the permuted network</span>
+            <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">"nnz"</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span>
+
+        <span class="c1"># The DWPC you found in the true network is larger than those in the</span>
+        <span class="c1"># permuted network</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.calculate_gamma_hurdle_p_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_gamma_hurdle_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Use the gamma hurdle model to calculate the p_value for a metapath.
+If beta and alpha gamma-hurdle parameters are missing, calculate them
+and add them to row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_gamma_hurdle_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Use the gamma hurdle model to calculate the p_value for a metapath.</span>
+<span class="sd">    If beta and alpha gamma-hurdle parameters are missing, calculate them</span>
+<span class="sd">    and add them to row.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"beta"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"sd_nz"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]):</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">nan</span>
+    <span class="k">if</span> <span class="s2">"alpha"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"mean_nz"</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">row</span><span class="p">[</span><span class="s2">"nnz"</span><span class="p">]</span>
+        <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span>
+        <span class="o">*</span> <span class="n">scipy</span><span class="o">.</span><span class="n">special</span><span class="o">.</span><span class="n">gammaincc</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"alpha"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"dwpc"</span><span class="p">])</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.calculate_p_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calculate the p_value for a given metapath</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calculate the p_value for a given metapath</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"nnz"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">sd_is_positive</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"sd_nz"</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="n">calculate_empirical_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">calculate_gamma_hurdle_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.calculate_sd" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_sd</span><span class="p">(</span><span class="n">sum_of_squares</span><span class="p">,</span> <span class="n">unsquared_sum</span><span class="p">,</span> <span class="n">number_nonzero</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calculate the standard deviation and validate the incoming data</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_sd</span><span class="p">(</span><span class="n">sum_of_squares</span><span class="p">,</span> <span class="n">unsquared_sum</span><span class="p">,</span> <span class="n">number_nonzero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the standard deviation and validate the incoming data</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">number_nonzero</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="n">squared_deviations</span> <span class="o">=</span> <span class="n">sum_of_squares</span> <span class="o">-</span> <span class="n">unsquared_sum</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">number_nonzero</span>
 
-    <span class="c1"># If all the values in the row are the same we&#39;ll manually return zero,</span>
-
+    <span class="c1"># If all the values in the row are the same we'll manually return zero,</span>
     <span class="c1"># because not doing so can lead to some issues with float imprecision</span>
-
     <span class="c1"># The true value of the squared deviation will always be &gt;= zero,</span>
-
     <span class="c1"># but float error may bring it below zero</span>
-
     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">squared_deviations</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">FLOAT_ERROR_TOLERANCE</span><span class="p">:</span>
-
         <span class="k">return</span> <span class="mf">0.0</span>
-
     <span class="k">else</span><span class="p">:</span>
-
         <span class="k">return</span> <span class="p">(</span><span class="n">squared_deviations</span> <span class="o">/</span> <span class="p">(</span><span class="n">number_nonzero</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.5</span>
-
-<span class="k">def</span> <span class="nf">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Edit a degree-grouped permutation dataframe to include gamma-hurdle</span>
-
-<span class="sd">    distribution parameters.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="c1"># Validate dgp_df</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">,</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
-
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-
-            <span class="s2">&quot;add_gamma_hurdle_to_dgp_df: dgp_df must be a pandas.DataFrame&quot;</span>
-
-        <span class="p">)</span>
-
-    <span class="n">missing</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;nnz&quot;</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;sum_of_squares&quot;</span><span class="p">}</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">dgp_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
-
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-
-            <span class="s2">&quot;add_gamma_hurdle_to_dgp_df: &quot;</span>
-
-            <span class="s2">&quot;dgp_df missing the following required columns: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span>
-
-        <span class="p">)</span>
-
-    <span class="c1"># Compute gamma-hurdle parameters</span>
-
-    <span class="c1"># to_numeric prevents ZeroDivisionError when nnz is an column with object dtype</span>
-
-    <span class="c1"># https://github.com/pandas-dev/pandas/issues/46292</span>
-
-    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">pandas</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;nnz&quot;</span><span class="p">])</span>
-
-    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;sd_nz&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[[</span><span class="s2">&quot;sum_of_squares&quot;</span><span class="p">,</span> <span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;nnz&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-
-        <span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">calculate_sd</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">),</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
-
-    <span class="p">)</span>
-
-    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-
-        <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">pandas</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;sd_nz&quot;</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
-
-    <span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="kp">inf</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">nan</span><span class="p">)</span>
-
-    <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">dgp_df</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span>
-
-    <span class="k">return</span> <span class="n">dgp_df</span>
-
-<span class="k">def</span> <span class="nf">calculate_gamma_hurdle_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Use the gamma hurdle model to calculate the p_value for a metapath.</span>
-
-<span class="sd">    If beta and alpha gamma-hurdle parameters are missing, calculate them</span>
-
-<span class="sd">    and add them to row.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="s2">&quot;beta&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
-
-        <span class="n">row</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;sd_nz&quot;</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span>
-
-    <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">isinf</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]):</span>
-
-        <span class="n">row</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">nan</span>
-
-    <span class="k">if</span> <span class="s2">&quot;alpha&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
-
-        <span class="n">row</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span>
-
-    <span class="k">return</span> <span class="p">(</span>
-
-        <span class="n">row</span><span class="p">[</span><span class="s2">&quot;nnz&quot;</span><span class="p">]</span>
-
-        <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;n&quot;</span><span class="p">]</span>
-
-        <span class="o">*</span> <span class="n">scipy</span><span class="o">.</span><span class="n">special</span><span class="o">.</span><span class="n">gammaincc</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;alpha&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;beta&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;dwpc&quot;</span><span class="p">])</span>
-
-    <span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Check whether any paths exist between the source and target. We know there</span>
-
-<span class="sd">    isn&#39;t a path if the row has a zero path count, or has a zero dwpc if the path</span>
-
-<span class="sd">    count isn&#39;t present in the row</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="s2">&quot;path_count&quot;</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
-
-        <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;path_count&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
-
-    <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;dwpc&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
-
-<span class="k">def</span> <span class="nf">calculate_empirical_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Calculate p_value in cases where the gamma hurdle model won&#39;t work</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="n">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-
-        <span class="c1"># No paths exist between the given source and target nodes</span>
-
-        <span class="k">return</span> <span class="mf">1.0</span>
-
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;nnz&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-
-        <span class="c1"># No nonzero DWPCs are found in the permuted network, but paths are</span>
-
-        <span class="c1"># observed in the true network</span>
-
-        <span class="k">return</span> <span class="mf">0.0</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">sd_is_positive</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;sd_nz&quot;</span><span class="p">]):</span>
-
-        <span class="c1"># The DWPCs in the permuted network are identical</span>
-
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;dwpc&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;mean_nz&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">FLOAT_ERROR_TOLERANCE</span><span class="p">:</span>
-
-            <span class="c1"># The DWPC you found in the true network is smaller than or equal</span>
-
-            <span class="c1"># to those in the permuted network</span>
-
-            <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;nnz&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;n&quot;</span><span class="p">]</span>
-
-        <span class="c1"># The DWPC you found in the true network is larger than those in the</span>
-
-        <span class="c1"># permuted network</span>
-
-        <span class="k">return</span> <span class="mf">0.0</span>
-
-    <span class="k">raise</span> <span class="ne">NotImplementedError</span>
-
-<span class="k">def</span> <span class="nf">calculate_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Calculate the p_value for a given metapath</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;nnz&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">sd_is_positive</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;sd_nz&quot;</span><span class="p">]):</span>
-
-        <span class="k">return</span> <span class="n">calculate_empirical_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-
-    <span class="k">else</span><span class="p">:</span>
-
-        <span class="k">return</span> <span class="n">calculate_gamma_hurdle_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">combine_dwpc_dgp</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">ignore_zeros</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_p_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.pipeline.combine_dwpc_dgp" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">combine_dwpc_dgp</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">ignore_zeros</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_p_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combine DWPC information with degree-grouped permutation summary metrics.
+Includes gamma-hurdle significance estimates.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">combine_dwpc_dgp</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">ignore_zeros</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_p_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Combine DWPC information with degree-grouped permutation summary metrics.</span>
-
 <span class="sd">    Includes gamma-hurdle significance estimates.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
+<span class="sd">    """</span>
     <span class="n">stats_path</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">get_running_degree_group_path</span><span class="p">(</span>
-
-        <span class="n">metapath</span><span class="p">,</span> <span class="s2">&quot;dwpc&quot;</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">&quot;.tsv.gz&quot;</span>
-
+        <span class="n">metapath</span><span class="p">,</span> <span class="s2">"dwpc"</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">".tsv.gz"</span>
     <span class="p">)</span>
-
-    <span class="n">dgp_df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">stats_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
-
+    <span class="n">dgp_df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">stats_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">dgp_df</span> <span class="o">=</span> <span class="n">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">)</span>
-
-    <span class="n">degrees_to_dgp</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">&quot;source_degree&quot;</span><span class="p">,</span> <span class="s2">&quot;target_degree&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span>
-
-        <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;index&quot;</span>
-
+    <span class="n">degrees_to_dgp</span> <span class="o">=</span> <span class="n">dgp_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"source_degree"</span><span class="p">,</span> <span class="s2">"target_degree"</span><span class="p">])</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span>
+        <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span>
     <span class="p">)</span>
-
     <span class="n">dwpc_row_generator</span> <span class="o">=</span> <span class="n">hetmatpy</span><span class="o">.</span><span class="n">degree_group</span><span class="o">.</span><span class="n">dwpc_to_degrees</span><span class="p">(</span>
-
         <span class="n">graph</span><span class="p">,</span> <span class="n">metapath</span><span class="p">,</span> <span class="n">damping</span><span class="o">=</span><span class="n">damping</span><span class="p">,</span> <span class="n">ignore_zeros</span><span class="o">=</span><span class="n">ignore_zeros</span>
-
     <span class="p">)</span>
-
     <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">dwpc_row_generator</span><span class="p">:</span>
-
-        <span class="n">degrees</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;source_degree&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;target_degree&quot;</span><span class="p">]</span>
-
+        <span class="n">degrees</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"source_degree"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"target_degree"</span><span class="p">]</span>
         <span class="n">dgp</span> <span class="o">=</span> <span class="n">degrees_to_dgp</span><span class="p">[</span><span class="n">degrees</span><span class="p">]</span>
-
         <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">dgp</span><span class="p">)</span>
-
-        <span class="n">row</span><span class="p">[</span><span class="s2">&quot;p_value&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">calculate_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;p_value&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;p_value&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">max_p_value</span><span class="p">:</span>
-
+        <span class="n">row</span><span class="p">[</span><span class="s2">"p_value"</span><span class="p">]</span> <span class="o">=</span> <span class="n">calculate_p_value</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"p_value"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"p_value"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">max_p_value</span><span class="p">:</span>
             <span class="k">continue</span>
-
-        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;sum_of_squares&quot;</span><span class="p">,</span> <span class="s2">&quot;beta&quot;</span><span class="p">,</span> <span class="s2">&quot;alpha&quot;</span><span class="p">]:</span>
-
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"sum_of_squares"</span><span class="p">,</span> <span class="s2">"beta"</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">]:</span>
             <span class="k">del</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-
         <span class="k">yield</span> <span class="n">row</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-<span class="k">def</span> <span class="nf">grouper</span><span class="p">(</span><span class="kp">iterable</span><span class="p">,</span> <span class="n">group_size</span><span class="p">):</span>
+</div>
 
-    <span class="sd">&quot;&quot;&quot;</span>
+<div class="doc doc-object doc-function">
 
-<span class="sd">    Group an iterable into chunks of group_size.</span>
 
-<span class="sd">    Derived from https://stackoverflow.com/a/8998040/4651668</span>
+<h2 id="hetmatpy.pipeline.grouped_tsv_writer" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">grouped_tsv_writer</span><span class="p">(</span><span class="n">row_generator</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">group_size</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+</h2>
 
-    <span class="kp">iterable</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="kp">iterable</span><span class="p">)</span>
 
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <div class="doc doc-contents ">
 
-        <span class="n">chunk</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="kp">iterable</span><span class="p">,</span> <span class="n">group_size</span><span class="p">)</span>
-
-        <span class="k">try</span><span class="p">:</span>
-
-            <span class="n">head</span> <span class="o">=</span> <span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">chunk</span><span class="p">),)</span>
-
-        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
-
-            <span class="k">break</span>
-
-        <span class="k">yield</span> <span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">chunk</span><span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">grouped_tsv_writer</span><span class="p">(</span>
-
-    <span class="n">row_generator</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">group_size</span><span class="o">=</span><span class="mi">20_000</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
-
-<span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Write an iterable of dictionaries to a TSV, where each dictionary is a row.</span>
-
-<span class="sd">    Uses pandas (extra keyword arguments are passed to DataFrame.to_csv) to</span>
-
-<span class="sd">    write the TSV, enabling using pandas to write a generated rows that are too</span>
-
-<span class="sd">    plentiful to fit in memory.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">chunks</span> <span class="o">=</span> <span class="n">grouper</span><span class="p">(</span><span class="n">row_generator</span><span class="p">,</span> <span class="n">group_size</span><span class="o">=</span><span class="n">group_size</span><span class="p">)</span>
-
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>
-
-        <span class="n">df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_records</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
-
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;header&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-
-        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;a&quot;</span> <span class="k">if</span> <span class="n">i</span> <span class="k">else</span> <span class="s2">&quot;w&quot;</span>
-
-        <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-</code></pre></div>
-
-</details>
-<h2 id="variables">Variables</h2>
-<div class="codehilite"><pre><span></span><code><span class="n">FLOAT_ERROR_TOLERANCE</span>
-</code></pre></div>
-
-<h2 id="functions">Functions</h2>
-<h3 id="add_gamma_hurdle_to_dgp_df">add_gamma_hurdle_to_dgp_df</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span>
-    <span class="n">dgp_df</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Edit a degree-grouped permutation dataframe to include gamma-hurdle</p>
-<p>distribution parameters.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">add_gamma_hurdle_to_dgp_df</span><span class="ss">(</span><span class="nv">dgp_df</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Edit</span> <span class="nv">a</span> <span class="nv">degree</span><span class="o">-</span><span class="nv">grouped</span> <span class="nv">permutation</span> <span class="nv">dataframe</span> <span class="nv">to</span> <span class="k">include</span> <span class="nv">gamma</span><span class="o">-</span><span class="nv">hurdle</span>
-
-    <span class="nv">distribution</span> <span class="nv">parameters</span>.
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    # <span class="nv">Validate</span> <span class="nv">dgp_df</span>
-
-    <span class="k">if</span> <span class="nv">not</span> <span class="nv">isinstance</span><span class="ss">(</span><span class="nv">dgp_df</span>, <span class="nv">pandas</span>.<span class="nv">DataFrame</span><span class="ss">)</span>:
-
-        <span class="nv">raise</span> <span class="nv">ValueError</span><span class="ss">(</span>
-
-            <span class="s2">&quot;</span><span class="s">add_gamma_hurdle_to_dgp_df: dgp_df must be a pandas.DataFrame</span><span class="s2">&quot;</span>
-
-        <span class="ss">)</span>
-
-    <span class="nv">missing</span> <span class="o">=</span> {<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>, <span class="s2">&quot;</span><span class="s">sum</span><span class="s2">&quot;</span>, <span class="s2">&quot;</span><span class="s">sum_of_squares</span><span class="s2">&quot;</span>} <span class="o">-</span> <span class="nv">set</span><span class="ss">(</span><span class="nv">dgp_df</span>.<span class="nv">columns</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">missing</span>:
-
-        <span class="nv">raise</span> <span class="nv">ValueError</span><span class="ss">(</span>
-
-            <span class="s2">&quot;</span><span class="s">add_gamma_hurdle_to_dgp_df: </span><span class="s2">&quot;</span>
-
-            <span class="s2">&quot;</span><span class="s">dgp_df missing the following required columns: </span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s">, </span><span class="s2">&quot;</span>.<span class="nv">join</span><span class="ss">(</span><span class="nv">missing</span><span class="ss">)</span>
-
-        <span class="ss">)</span>
-
-    # <span class="nv">Compute</span> <span class="nv">gamma</span><span class="o">-</span><span class="nv">hurdle</span> <span class="nv">parameters</span>
-
-    # <span class="nv">to_numeric</span> <span class="nv">prevents</span> <span class="nv">ZeroDivisionError</span> <span class="nv">when</span> <span class="nv">nnz</span> <span class="nv">is</span> <span class="nv">an</span> <span class="nv">column</span> <span class="nv">with</span> <span class="nv">object</span> <span class="nv">dtype</span>
-
-    # <span class="nv">https</span>:<span class="o">//</span><span class="nv">github</span>.<span class="nv">com</span><span class="o">/</span><span class="nv">pandas</span><span class="o">-</span><span class="nv">dev</span><span class="o">/</span><span class="nv">pandas</span><span class="o">/</span><span class="nv">issues</span><span class="o">/</span><span class="mi">46292</span>
-
-    <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">sum</span><span class="s2">&quot;</span>] <span class="o">/</span> <span class="nv">pandas</span>.<span class="nv">to_numeric</span><span class="ss">(</span><span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>]<span class="ss">)</span>
-
-    <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">sd_nz</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">dgp_df</span>[[<span class="s2">&quot;</span><span class="s">sum_of_squares</span><span class="s2">&quot;</span>, <span class="s2">&quot;</span><span class="s">sum</span><span class="s2">&quot;</span>, <span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>]].<span class="nv">apply</span><span class="ss">(</span>
-
-        <span class="nv">lambda</span> <span class="nv">row</span>: <span class="nv">calculate_sd</span><span class="ss">(</span><span class="o">*</span><span class="nv">row</span><span class="ss">)</span>, <span class="nv">raw</span><span class="o">=</span><span class="nv">True</span>, <span class="nv">axis</span><span class="o">=</span><span class="mi">1</span>
-
-    <span class="ss">)</span>
-
-    <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="ss">(</span>
-
-        <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">/</span> <span class="nv">pandas</span>.<span class="nv">to_numeric</span><span class="ss">(</span><span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">sd_nz</span><span class="s2">&quot;</span>] <span class="o">**</span> <span class="mi">2</span><span class="ss">)</span>
-
-    <span class="ss">)</span>.<span class="nv">replace</span><span class="ss">(</span><span class="nv">numpy</span>.<span class="nv">inf</span>, <span class="nv">numpy</span>.<span class="nv">nan</span><span class="ss">)</span>
-
-    <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">alpha</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">*</span> <span class="nv">dgp_df</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>]
-
-    <span class="k">return</span> <span class="nv">dgp_df</span>
-</code></pre></div>
-
-</details>
-<h3 id="calculate_empirical_p_value">calculate_empirical_p_value</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">calculate_empirical_p_value</span><span class="p">(</span>
-    <span class="n">row</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Calculate p_value in cases where the gamma hurdle model won't work</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">calculate_empirical_p_value</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Calculate</span> <span class="nv">p_value</span> <span class="nv">in</span> <span class="nv">cases</span> <span class="nv">where</span> <span class="nv">the</span> <span class="nv">gamma</span> <span class="nv">hurdle</span> <span class="nv">model</span> <span class="nv">won</span><span class="s1">&#39;</span><span class="s">t work</span>
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="nv">path_does_not_exist</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>:
-
-        # <span class="nv">No</span> <span class="nv">paths</span> <span class="nv">exist</span> <span class="nv">between</span> <span class="nv">the</span> <span class="nv">given</span> <span class="nv">source</span> <span class="nv">and</span> <span class="nv">target</span> <span class="nv">nodes</span>
-
-        <span class="k">return</span> <span class="mi">1</span>.<span class="mi">0</span>
-
-    <span class="k">if</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>] <span class="o">==</span> <span class="mi">0</span>:
-
-        # <span class="nv">No</span> <span class="nv">nonzero</span> <span class="nv">DWPCs</span> <span class="nv">are</span> <span class="nv">found</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">permuted</span> <span class="nv">network</span>, <span class="nv">but</span> <span class="nv">paths</span> <span class="nv">are</span>
-
-        # <span class="nv">observed</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">true</span> <span class="nv">network</span>
-
-        <span class="k">return</span> <span class="mi">0</span>.<span class="mi">0</span>
-
-    <span class="k">if</span> <span class="nv">not</span> <span class="nv">sd_is_positive</span><span class="ss">(</span><span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">sd_nz</span><span class="s2">&quot;</span>]<span class="ss">)</span>:
-
-        # <span class="nv">The</span> <span class="nv">DWPCs</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">permuted</span> <span class="nv">network</span> <span class="nv">are</span> <span class="nv">identical</span>
-
-        <span class="k">if</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">dwpc</span><span class="s2">&quot;</span>] <span class="o">&lt;=</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">+</span> <span class="nv">FLOAT_ERROR_TOLERANCE</span>:
-
-            # <span class="nv">The</span> <span class="nv">DWPC</span> <span class="nv">you</span> <span class="nv">found</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">true</span> <span class="nv">network</span> <span class="nv">is</span> <span class="nv">smaller</span> <span class="nv">than</span> <span class="nv">or</span> <span class="nv">equal</span>
-
-            # <span class="nv">to</span> <span class="nv">those</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">permuted</span> <span class="nv">network</span>
-
-            <span class="k">return</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>] <span class="o">/</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">n</span><span class="s2">&quot;</span>]
-
-        # <span class="nv">The</span> <span class="nv">DWPC</span> <span class="nv">you</span> <span class="nv">found</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">true</span> <span class="nv">network</span> <span class="nv">is</span> <span class="nv">larger</span> <span class="nv">than</span> <span class="nv">those</span> <span class="nv">in</span> <span class="nv">the</span>
-
-        # <span class="nv">permuted</span> <span class="nv">network</span>
-
-        <span class="k">return</span> <span class="mi">0</span>.<span class="mi">0</span>
-
-    <span class="nv">raise</span> <span class="nv">NotImplementedError</span>
-</code></pre></div>
-
-</details>
-<h3 id="calculate_gamma_hurdle_p_value">calculate_gamma_hurdle_p_value</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">calculate_gamma_hurdle_p_value</span><span class="p">(</span>
-    <span class="n">row</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Use the gamma hurdle model to calculate the p_value for a metapath.</p>
-<p>If beta and alpha gamma-hurdle parameters are missing, calculate them
-and add them to row.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">calculate_gamma_hurdle_p_value</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Use</span> <span class="nv">the</span> <span class="nv">gamma</span> <span class="nv">hurdle</span> <span class="nv">model</span> <span class="nv">to</span> <span class="nv">calculate</span> <span class="nv">the</span> <span class="nv">p_value</span> <span class="k">for</span> <span class="nv">a</span> <span class="nv">metapath</span>.
-
-    <span class="k">If</span> <span class="nv">beta</span> <span class="nv">and</span> <span class="nv">alpha</span> <span class="nv">gamma</span><span class="o">-</span><span class="nv">hurdle</span> <span class="nv">parameters</span> <span class="nv">are</span> <span class="nv">missing</span>, <span class="nv">calculate</span> <span class="nv">them</span>
-
-    <span class="nv">and</span> <span class="nv">add</span> <span class="nv">them</span> <span class="nv">to</span> <span class="nv">row</span>.
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span> <span class="nv">not</span> <span class="nv">in</span> <span class="nv">row</span>:
-
-        <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">/</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">sd_nz</span><span class="s2">&quot;</span>] <span class="o">**</span> <span class="mi">2</span>
-
-    <span class="k">if</span> <span class="nv">numpy</span>.<span class="nv">isinf</span><span class="ss">(</span><span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>]<span class="ss">)</span>:
-
-        <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">numpy</span>.<span class="nv">nan</span>
-
-    <span class="k">if</span> <span class="s2">&quot;</span><span class="s">alpha</span><span class="s2">&quot;</span> <span class="nv">not</span> <span class="nv">in</span> <span class="nv">row</span>:
-
-        <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">alpha</span><span class="s2">&quot;</span>] <span class="o">=</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">mean_nz</span><span class="s2">&quot;</span>] <span class="o">*</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>]
-
-    <span class="k">return</span> <span class="ss">(</span>
-
-        <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>]
-
-        <span class="o">/</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">n</span><span class="s2">&quot;</span>]
-
-        <span class="o">*</span> <span class="nv">scipy</span>.<span class="nv">special</span>.<span class="nv">gammaincc</span><span class="ss">(</span><span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">alpha</span><span class="s2">&quot;</span>], <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">beta</span><span class="s2">&quot;</span>] <span class="o">*</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">dwpc</span><span class="s2">&quot;</span>]<span class="ss">)</span>
-
-    <span class="ss">)</span>
-</code></pre></div>
-
-</details>
-<h3 id="calculate_p_value">calculate_p_value</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">calculate_p_value</span><span class="p">(</span>
-    <span class="n">row</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Calculate the p_value for a given metapath</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">calculate_p_value</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Calculate</span> <span class="nv">the</span> <span class="nv">p_value</span> <span class="k">for</span> <span class="nv">a</span> <span class="nv">given</span> <span class="nv">metapath</span>
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">nnz</span><span class="s2">&quot;</span>] <span class="o">==</span> <span class="mi">0</span> <span class="nv">or</span> <span class="nv">path_does_not_exist</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span> <span class="nv">or</span> <span class="nv">not</span> <span class="nv">sd_is_positive</span><span class="ss">(</span><span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">sd_nz</span><span class="s2">&quot;</span>]<span class="ss">)</span>:
-
-        <span class="k">return</span> <span class="nv">calculate_empirical_p_value</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>
-
-    <span class="k">else</span>:
-
-        <span class="k">return</span> <span class="nv">calculate_gamma_hurdle_p_value</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>
-</code></pre></div>
-
-</details>
-<h3 id="calculate_sd">calculate_sd</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">calculate_sd</span><span class="p">(</span>
-    <span class="n">sum_of_squares</span><span class="p">,</span>
-    <span class="n">unsquared_sum</span><span class="p">,</span>
-    <span class="n">number_nonzero</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Calculate the standard deviation and validate the incoming data</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">calculate_sd</span><span class="ss">(</span><span class="nv">sum_of_squares</span>, <span class="nv">unsquared_sum</span>, <span class="nv">number_nonzero</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Calculate</span> <span class="nv">the</span> <span class="nv">standard</span> <span class="nv">deviation</span> <span class="nv">and</span> <span class="nv">validate</span> <span class="nv">the</span> <span class="nv">incoming</span> <span class="nv">data</span>
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="nv">number_nonzero</span> <span class="o">&lt;</span> <span class="mi">2</span>:
-
-        <span class="k">return</span> <span class="nv">None</span>
-
-    <span class="nv">squared_deviations</span> <span class="o">=</span> <span class="nv">sum_of_squares</span> <span class="o">-</span> <span class="nv">unsquared_sum</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="nv">number_nonzero</span>
-
-    # <span class="k">If</span> <span class="nv">all</span> <span class="nv">the</span> <span class="nv">values</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">row</span> <span class="nv">are</span> <span class="nv">the</span> <span class="nv">same</span> <span class="nv">we</span><span class="s1">&#39;</span><span class="s">ll manually return zero,</span>
-
-    # <span class="nv">because</span> <span class="nv">not</span> <span class="nv">doing</span> <span class="nv">so</span> <span class="nv">can</span> <span class="nv">lead</span> <span class="nv">to</span> <span class="nv">some</span> <span class="nv">issues</span> <span class="nv">with</span> <span class="nv">float</span> <span class="nv">imprecision</span>
-
-    # <span class="nv">The</span> <span class="nv">true</span> <span class="nv">value</span> <span class="nv">of</span> <span class="nv">the</span> <span class="nv">squared</span> <span class="nv">deviation</span> <span class="nv">will</span> <span class="nv">always</span> <span class="nv">be</span> <span class="o">&gt;=</span> <span class="nv">zero</span>,
-
-    # <span class="nv">but</span> <span class="nv">float</span> <span class="nv">error</span> <span class="nv">may</span> <span class="nv">bring</span> <span class="nv">it</span> <span class="nv">below</span> <span class="nv">zero</span>
-
-    <span class="k">if</span> <span class="nv">abs</span><span class="ss">(</span><span class="nv">squared_deviations</span><span class="ss">)</span> <span class="o">&lt;</span> <span class="nv">FLOAT_ERROR_TOLERANCE</span>:
-
-        <span class="k">return</span> <span class="mi">0</span>.<span class="mi">0</span>
-
-    <span class="k">else</span>:
-
-        <span class="k">return</span> <span class="ss">(</span><span class="nv">squared_deviations</span> <span class="o">/</span> <span class="ss">(</span><span class="nv">number_nonzero</span> <span class="o">-</span> <span class="mi">1</span><span class="ss">))</span> <span class="o">**</span> <span class="mi">0</span>.<span class="mi">5</span>
-</code></pre></div>
-
-</details>
-<h3 id="combine_dwpc_dgp">combine_dwpc_dgp</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">combine_dwpc_dgp</span><span class="p">(</span>
-    <span class="n">graph</span><span class="p">,</span>
-    <span class="n">metapath</span><span class="p">,</span>
-    <span class="n">damping</span><span class="p">,</span>
-    <span class="n">ignore_zeros</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">max_p_value</span><span class="o">=</span><span class="mf">1.0</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Combine DWPC information with degree-grouped permutation summary metrics.</p>
-<p>Includes gamma-hurdle significance estimates.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">combine_dwpc_dgp</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span><span class="w"> </span><span class="n">metapath</span><span class="p">,</span><span class="w"> </span><span class="n">damping</span><span class="p">,</span><span class="w"> </span><span class="n">ignore_zeros</span><span class="o">=</span><span class="k">False</span><span class="p">,</span><span class="w"> </span><span class="n">max_p_value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">    </span><span class="ss">&quot;&quot;&quot;</span>
-
-<span class="ss">    Combine DWPC information with degree-grouped permutation summary metrics.</span>
-
-<span class="ss">    Includes gamma-hurdle significance estimates.</span>
-
-<span class="ss">    &quot;&quot;&quot;</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">stats_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">graph</span><span class="p">.</span><span class="n">get_running_degree_group_path</span><span class="p">(</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">metapath</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;dwpc&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">damping</span><span class="p">,</span><span class="w"> </span><span class="n">extension</span><span class="o">=</span><span class="ss">&quot;.tsv.gz&quot;</span><span class="w"></span>
-
-<span class="w">    </span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">dgp_df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pandas</span><span class="p">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">stats_path</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="ss">&quot;\t&quot;</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">dgp_df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">add_gamma_hurdle_to_dgp_df</span><span class="p">(</span><span class="n">dgp_df</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">degrees_to_dgp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dgp_df</span><span class="p">.</span><span class="n">set_index</span><span class="p">(</span><span class="o">[</span><span class="n">&quot;source_degree&quot;, &quot;target_degree&quot;</span><span class="o">]</span><span class="p">).</span><span class="n">to_dict</span><span class="p">(</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">orient</span><span class="o">=</span><span class="ss">&quot;index&quot;</span><span class="w"></span>
-
-<span class="w">    </span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">dwpc_row_generator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hetmatpy</span><span class="p">.</span><span class="n">degree_group</span><span class="p">.</span><span class="n">dwpc_to_degrees</span><span class="p">(</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">graph</span><span class="p">,</span><span class="w"> </span><span class="n">metapath</span><span class="p">,</span><span class="w"> </span><span class="n">damping</span><span class="o">=</span><span class="n">damping</span><span class="p">,</span><span class="w"> </span><span class="n">ignore_zeros</span><span class="o">=</span><span class="n">ignore_zeros</span><span class="w"></span>
-
-<span class="w">    </span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">dwpc_row_generator</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">        </span><span class="nf">degrees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;source_degree&quot;</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;target_degree&quot;</span><span class="o">]</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">dgp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">degrees_to_dgp</span><span class="o">[</span><span class="n">degrees</span><span class="o">]</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">row</span><span class="p">.</span><span class="k">update</span><span class="p">(</span><span class="n">dgp</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;p_value&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calculate_p_value</span><span class="p">(</span><span class="k">row</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;p_value&quot;</span><span class="o">]</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="k">None</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;p_value&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nl">max_p_value</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">continue</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="o">[</span><span class="n">&quot;sum&quot;, &quot;sum_of_squares&quot;, &quot;beta&quot;, &quot;alpha&quot;</span><span class="o">]</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">            </span><span class="n">del</span><span class="w"> </span><span class="k">row</span><span class="o">[</span><span class="n">key</span><span class="o">]</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">yield</span><span class="w"> </span><span class="k">row</span><span class="w"></span>
-</code></pre></div>
-
-</details>
-<h3 id="grouped_tsv_writer">grouped_tsv_writer</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">grouped_tsv_writer</span><span class="p">(</span>
-    <span class="n">row_generator</span><span class="p">,</span>
-    <span class="n">path</span><span class="p">,</span>
-    <span class="n">group_size</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span>
-    <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span>
-    <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Write an iterable of dictionaries to a TSV, where each dictionary is a row.</p>
-<p>Uses pandas (extra keyword arguments are passed to DataFrame.to_csv) to
+        <p>Write an iterable of dictionaries to a TSV, where each dictionary is a row.
+Uses pandas (extra keyword arguments are passed to DataFrame.to_csv) to
 write the TSV, enabling using pandas to write a generated rows that are too
 plentiful to fit in memory.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">grouped_tsv_writer</span><span class="p">(</span><span class="w"></span>
 
-<span class="w">    </span><span class="n">row_generator</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">group_size</span><span class="o">=</span><span class="mi">20</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="o">=</span><span class="n">False</span><span class="p">,</span><span class="w"> </span><span class="o">**</span><span class="n">kwargs</span><span class="w"></span>
 
-<span class="p">):</span><span class="w"></span>
-
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">grouped_tsv_writer</span><span class="p">(</span>
+    <span class="n">row_generator</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">group_size</span><span class="o">=</span><span class="mi">20_000</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Write an iterable of dictionaries to a TSV, where each dictionary is a row.</span>
-
 <span class="sd">    Uses pandas (extra keyword arguments are passed to DataFrame.to_csv) to</span>
-
 <span class="sd">    write the TSV, enabling using pandas to write a generated rows that are too</span>
-
 <span class="sd">    plentiful to fit in memory.</span>
+<span class="sd">    """</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="n">grouper</span><span class="p">(</span><span class="n">row_generator</span><span class="p">,</span> <span class="n">group_size</span><span class="o">=</span><span class="n">group_size</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_records</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"header"</span><span class="p">]</span> <span class="o">=</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"mode"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"a"</span> <span class="k">if</span> <span class="n">i</span> <span class="k">else</span> <span class="s2">"w"</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-<span class="sd">    &quot;&quot;&quot;</span><span class="w"></span>
+</div>
 
-<span class="w">    </span><span class="n">chunks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grouper</span><span class="p">(</span><span class="n">row_generator</span><span class="p">,</span><span class="w"> </span><span class="n">group_size</span><span class="o">=</span><span class="n">group_size</span><span class="p">)</span><span class="w"></span>
+<div class="doc doc-object doc-function">
 
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">chunk</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_records</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span><span class="w"></span>
+<h2 id="hetmatpy.pipeline.grouper" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">grouper</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">group_size</span><span class="p">)</span></code>
 
-<span class="w">        </span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;header&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nb nb-Type">bool</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"></span>
+</h2>
 
-<span class="w">        </span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;a&quot;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;w&quot;</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="n">sep</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span><span class="w"></span>
-</code></pre></div>
+    <div class="doc doc-contents ">
 
-</details>
-<h3 id="grouper">grouper</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">grouper</span><span class="p">(</span>
-    <span class="n">iterable</span><span class="p">,</span>
-    <span class="n">group_size</span>
-<span class="p">)</span>
-</code></pre></div>
+        <p>Group an iterable into chunks of group_size.
+Derived from https://stackoverflow.com/a/8998040/4651668</p>
 
-<p>Group an iterable into chunks of group_size.</p>
-<p>Derived from https://stackoverflow.com/a/8998040/4651668</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">grouper</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span><span class="w"> </span><span class="n">group_size</span><span class="p">):</span><span class="w"></span>
 
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">grouper</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">group_size</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Group an iterable into chunks of group_size.</span>
-
 <span class="sd">    Derived from https://stackoverflow.com/a/8998040/4651668</span>
+<span class="sd">    """</span>
+    <span class="n">iterable</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">group_size</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">head</span> <span class="o">=</span> <span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">chunk</span><span class="p">),)</span>
+        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">yield</span> <span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">chunk</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-<span class="sd">    &quot;&quot;&quot;</span><span class="w"></span>
+</div>
 
-<span class="w">    </span><span class="n">iterable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iter</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span><span class="w"></span>
+<div class="doc doc-object doc-function">
 
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">True</span><span class="p">:</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span><span class="w"> </span><span class="n">group_size</span><span class="p">)</span><span class="w"></span>
+<h2 id="hetmatpy.pipeline.path_does_not_exist" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">)</span></code>
 
-<span class="w">        </span><span class="n">try</span><span class="p">:</span><span class="w"></span>
+</h2>
 
-<span class="w">            </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">next</span><span class="p">(</span><span class="n">chunk</span><span class="p">),)</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">except</span><span class="w"> </span><span class="n">StopIteration</span><span class="p">:</span><span class="w"></span>
+    <div class="doc doc-contents ">
 
-<span class="w">            </span><span class="k">break</span><span class="w"></span>
-
-<span class="w">        </span><span class="nb">yield</span><span class="w"> </span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">(</span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="n">chunk</span><span class="p">)</span><span class="w"></span>
-</code></pre></div>
-
-</details>
-<h3 id="path_does_not_exist">path_does_not_exist</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">path_does_not_exist</span><span class="p">(</span>
-    <span class="n">row</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Check whether any paths exist between the source and target. We know there</p>
-<p>isn't a path if the row has a zero path count, or has a zero dwpc if the path
+        <p>Check whether any paths exist between the source and target. We know there
+isn't a path if the row has a zero path count, or has a zero dwpc if the path
 count isn't present in the row</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">path_does_not_exist</span><span class="ss">(</span><span class="nv">row</span><span class="ss">)</span>:
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="nv">Check</span> <span class="nv">whether</span> <span class="nv">any</span> <span class="nv">paths</span> <span class="nv">exist</span> <span class="nv">between</span> <span class="nv">the</span> <span class="nv">source</span> <span class="nv">and</span> <span class="nv">target</span>. <span class="nv">We</span> <span class="nv">know</span> <span class="nv">there</span>
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">path_does_not_exist</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check whether any paths exist between the source and target. We know there</span>
+<span class="sd">    isn't a path if the row has a zero path count, or has a zero dwpc if the path</span>
+<span class="sd">    count isn't present in the row</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"path_count"</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">"path_count"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="s2">"dwpc"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-    <span class="nv">isn</span><span class="s1">&#39;</span><span class="s">t a path if the row has a zero path count, or has a zero dwpc if the path</span>
+</div>
 
-    <span class="nv">count</span> <span class="nv">isn</span><span class="s1">&#39;</span><span class="s">t present in the row</span>
+<div class="doc doc-object doc-function">
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="k">if</span> <span class="s2">&quot;</span><span class="s">path_count</span><span class="s2">&quot;</span> <span class="nv">in</span> <span class="nv">row</span>:
+<h2 id="hetmatpy.pipeline.sd_is_positive" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">sd_is_positive</span><span class="p">(</span><span class="n">sd</span><span class="p">)</span></code>
 
-        <span class="k">return</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">path_count</span><span class="s2">&quot;</span>] <span class="o">==</span> <span class="mi">0</span>
+</h2>
 
-    <span class="k">return</span> <span class="nv">row</span>[<span class="s2">&quot;</span><span class="s">dwpc</span><span class="s2">&quot;</span>] <span class="o">==</span> <span class="mi">0</span>
-</code></pre></div>
 
-</details>
-<h3 id="sd_is_positive">sd_is_positive</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">sd_is_positive</span><span class="p">(</span>
-    <span class="n">sd</span>
-<span class="p">)</span>
-</code></pre></div>
+    <div class="doc doc-contents ">
 
-<p>Tests whether the standard deviation is greater than zero or if it is</p>
-<p>zero/NaN/None</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">sd_is_positive</span><span class="ss">(</span><span class="nv">sd</span><span class="ss">)</span>:
+        <p>Tests whether the standard deviation is greater than zero or if it is
+zero/NaN/None</p>
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="nv">Tests</span> <span class="nv">whether</span> <span class="nv">the</span> <span class="nv">standard</span> <span class="nv">deviation</span> <span class="nv">is</span> <span class="nv">greater</span> <span class="nv">than</span> <span class="nv">zero</span> <span class="nv">or</span> <span class="k">if</span> <span class="nv">it</span> <span class="nv">is</span>
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sd_is_positive</span><span class="p">(</span><span class="n">sd</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Tests whether the standard deviation is greater than zero or if it is</span>
+<span class="sd">    zero/NaN/None</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">pandas</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">sd</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sd</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-    <span class="nv">zero</span><span class="o">/</span><span class="nv">NaN</span><span class="o">/</span><span class="nv">None</span>
+</div>
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="k">return</span> <span class="nv">pandas</span>.<span class="nv">notna</span><span class="ss">(</span><span class="nv">sd</span><span class="ss">)</span> <span class="nv">and</span> <span class="nv">sd</span> <span class="o">&gt;</span> <span class="mi">0</span>
-</code></pre></div>
 
-</details>
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
                 
-              
-              
-                
-
-
-              
-            </article>
-          </div>
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <div class="md-footer-nav">
-      <nav class="md-footer-nav__inner md-grid">
-        
-          <a href="../matrix/" title="Matrix" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
-            </div>
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Previous
-                </span>
-                Matrix
-              </span>
-            </div>
-          </a>
-        
-        
-          <a href="../testing/" title="Testing" class="md-flex md-footer-nav__link md-footer-nav__link--next" rel="next">
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Next
-                </span>
-                Testing
-              </span>
-            </div>
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
-            </div>
-          </a>
-        
-      </nav>
-    </div>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-        Powered by
-        <a href="http://timothycrosley.github.io/portray">portray.</a>
-        You too can
-        <a href="http://timothycrosley.github.io/portray">
-          portray</a>
-        your Python project well using automatic documentation.
-      </div>
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../../..", "features": [], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../../../assets/javascripts/workers/search.f8263e09.min.js", "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.4fc53ad4.min.js"></script>
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":[],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

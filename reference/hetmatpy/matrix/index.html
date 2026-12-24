@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,86 +8,97 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Matrix implementations for hetnets and path-count-based measures">
       
+      
+      
+        <link rel="canonical" href="https://hetio.github.io/hetmatpy/reference/hetmatpy/matrix/">
+      
+      
+      
+      
+        <link rel="prev" href="../diffusion/">
+      
+      
+        <link rel="next" href="../pipeline/">
+      
+      
+        
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.2.4, mkdocs-material-7.3.0">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>Matrix - hetmatpy</title>
+        <title>matrix - hetmatpy</title>
       
-    
-    
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.8b42a75e.min.css">
-      
-        
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#4cae4f">
-        
-      
-    
     
     
       
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
       
-    
-    
-    
-    
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+      
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
 
     
     
   </head>
   
   
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="green" data-md-color-accent="lightgreen">
+    <body dir="ltr">
   
-    
-    <script>function __prefix(e){return new URL("../../..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#module-hetmatpymatrix" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
     </div>
     
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="hetmatpy" class="md-header__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -97,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Matrix
+              matrix
             
           </span>
         </div>
@@ -105,55 +118,37 @@
     </div>
     
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
+    
+    
       
-<div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
-        </button>
-      </nav>
       
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
+      
     
-    
-      <div class="md-header__source">
-        
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -176,26 +171,26 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="hetmatpy" class="md-nav__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     hetmatpy
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
     </div>
@@ -204,14 +199,25 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../.." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy: a Python 3 package for matrix operations of hetnets
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -219,159 +225,261 @@
     
       
       
-      
-
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../LICENSE/" class="md-nav__link">
-        License
-      </a>
-    </li>
-  
-
-    
-      
-      
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
               
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1" type="checkbox" id="__nav_3_1" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1">
-          Hetmatpy
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmatpy" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_1">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmatpy
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
+    
   
-    <li class="md-nav__item">
-      <a href="../degree_group/" class="md-nav__link">
-        Degree Group
-      </a>
-    </li>
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
+
+    
+  </span>
+  
   
 
-            
-          
-            
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
               
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../degree_weight/" class="md-nav__link">
-        Degree Weight
-      </a>
-    </li>
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
 
-            
-          
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
+                
+                  
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../diffusion/" class="md-nav__link">
-        Diffusion
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
   
   
   
     <li class="md-nav__item">
       <a href="../" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../degree_group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_group
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../degree_weight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_weight
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diffusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  diffusion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Matrix
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  matrix
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
-        Matrix
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  matrix
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -380,48 +488,62 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#copy_array" class="md-nav__link">
-    copy_array
+  <a href="#hetmatpy.matrix.copy_array" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        copy_array
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#get_node_identifiers" class="md-nav__link">
-    get_node_identifiers
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.get_node_identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_node_identifiers
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#metaedge_to_adjacency_matrix" class="md-nav__link">
-    metaedge_to_adjacency_matrix
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.metaedge_to_adjacency_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        metaedge_to_adjacency_matrix
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#normalize" class="md-nav__link">
-    normalize
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.normalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        normalize
+      </span>
+    </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.permute_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        permute_matrix
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -432,134 +554,238 @@
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../pipeline/" class="md-nav__link">
-        Pipeline
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pipeline
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../testing/" class="md-nav__link">
-        Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  testing
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../xarray/" class="md-nav__link">
-        Xarray
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  xarray
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1_9" type="checkbox" id="__nav_3_1_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1_9">
-          Hetmat
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmat" data-md-level="3">
-        <label class="md-nav__title" for="__nav_3_1_9">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmat
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_9" >
+        
           
+          <label class="md-nav__link" for="__nav_2_1_9" id="__nav_2_1_9_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
+    
   
-    <li class="md-nav__item">
-      <a href="../hetmat/archive/" class="md-nav__link">
-        Archive
-      </a>
-    </li>
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
+
+    
+  </span>
+  
   
 
-            
-          
-            
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1_9">
+              <span class="md-nav__icon md-icon"></span>
               
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../hetmat/caching/" class="md-nav__link">
-        Caching
-      </a>
-    </li>
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
 
-            
-          
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../hetmat/" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmat
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hetmat/archive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  archive
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hetmat/caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  caching
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -574,9 +800,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -585,48 +826,62 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#copy_array" class="md-nav__link">
-    copy_array
+  <a href="#hetmatpy.matrix.copy_array" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        copy_array
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#get_node_identifiers" class="md-nav__link">
-    get_node_identifiers
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.get_node_identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_node_identifiers
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#metaedge_to_adjacency_matrix" class="md-nav__link">
-    metaedge_to_adjacency_matrix
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.metaedge_to_adjacency_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        metaedge_to_adjacency_matrix
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#normalize" class="md-nav__link">
-    normalize
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.normalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        normalize
+      </span>
+    </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.matrix.permute_matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        permute_matrix
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -638,692 +893,666 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
-                  <a href="https://github.com/hetio/hetmatpy/edit/main/reference/hetmatpy/matrix.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                <h1 id="module-hetmatpymatrix">Module hetmatpy.matrix</h1>
-<p>None</p>
-<p>None</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">hetnetpy.hetnet</span>
+                  
 
-<span class="kn">import</span> <span class="nn">hetnetpy.matrix</span>
 
-<span class="kn">import</span> <span class="nn">hetnetpy.permute</span>
+<div class="doc doc-object doc-module">
 
-<span class="kn">import</span> <span class="nn">numpy</span>
 
-<span class="kn">import</span> <span class="nn">scipy.sparse</span>
 
-<span class="kn">import</span> <span class="nn">hetmatpy.hetmat</span>
+<h1 id="hetmatpy.matrix" class="doc doc-heading">
+            <code>hetmatpy.matrix</code>
 
-<span class="k">def</span> <span class="nf">metaedge_to_adjacency_matrix</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
+</h1>
 
-<span class="sd">    Return an adjacency matrix tuple like (rows, cols, matrix) for a specified</span>
+    <div class="doc doc-contents first">
 
-<span class="sd">    metapath. This function is a compatibility wrapper allowing</span>
 
-<span class="sd">    graph_or_hetmat to be either a hetnetpy.hetnet.Graph or hetmatpy.hetmat.HetMat.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetmatpy</span><span class="o">.</span><span class="n">hetmat</span><span class="o">.</span><span class="n">HetMat</span><span class="p">):</span>
 
-        <span class="k">return</span> <span class="n">graph_or_hetmat</span><span class="o">.</span><span class="n">metaedge_to_adjacency_matrix</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">hetnet</span><span class="o">.</span><span class="n">Graph</span><span class="p">):</span>
 
-        <span class="k">return</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="kp">matrix</span><span class="o">.</span><span class="n">metaedge_to_adjacency_matrix</span><span class="p">(</span>
 
-            <span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
 
-        <span class="p">)</span>
 
-    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;graph_or_hetmat is an unsupported type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="doc doc-children">
 
-<span class="k">def</span> <span class="nf">get_node_identifiers</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">metanode</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
 
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.matrix.copy_array" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">copy_array</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Returns a newly allocated array if copy is True</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/matrix.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">copy_array</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Returns a newly allocated array if copy is True"""</span>
+    <span class="k">assert</span> <span class="n">matrix</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">matrix</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="s2">"O"</span>  <span class="c1"># Ensures no empty row</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>  <span class="c1"># Checks NaN and Inf</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">matrix</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># Checks that there is a value in the matrix</span>
+    <span class="k">except</span> <span class="ne">IndexError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"Array may have empty rows"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="n">mat_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mat_type</span> <span class="o">==</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">mat_type</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="n">mat_type</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="n">copy</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">matrix</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.matrix.get_node_identifiers" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_node_identifiers</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">metanode</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return node identifiers for a given metanode.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/matrix.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_node_identifiers</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">metanode</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return node identifiers for a given metanode.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
+<span class="sd">    """</span>
     <span class="n">metanode</span> <span class="o">=</span> <span class="n">graph_or_hetmat</span><span class="o">.</span><span class="n">metagraph</span><span class="o">.</span><span class="n">get_metanode</span><span class="p">(</span><span class="n">metanode</span><span class="p">)</span>
-
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetmatpy</span><span class="o">.</span><span class="n">hetmat</span><span class="o">.</span><span class="n">HetMat</span><span class="p">):</span>
-
         <span class="k">return</span> <span class="n">graph_or_hetmat</span><span class="o">.</span><span class="n">get_node_identifiers</span><span class="p">(</span><span class="n">metanode</span><span class="p">)</span>
-
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">hetnet</span><span class="o">.</span><span class="n">Graph</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">get_node_identifiers</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">metanode</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"graph_or_hetmat is an unsupported type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-        <span class="k">return</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="kp">matrix</span><span class="o">.</span><span class="n">get_node_identifiers</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">metanode</span><span class="p">)</span>
+</div>
 
-    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;graph_or_hetmat is an unsupported type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="doc doc-object doc-function">
 
-<span class="k">def</span> <span class="nf">normalize</span><span class="p">(</span><span class="kp">matrix</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">damping_exponent</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
+<h2 id="hetmatpy.matrix.metaedge_to_adjacency_matrix" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">metaedge_to_adjacency_matrix</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
 
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return an adjacency matrix tuple like (rows, cols, matrix) for a specified
+metapath. This function is a compatibility wrapper allowing
+graph_or_hetmat to be either a hetnetpy.hetnet.Graph or hetmatpy.hetmat.HetMat.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/matrix.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">metaedge_to_adjacency_matrix</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return an adjacency matrix tuple like (rows, cols, matrix) for a specified</span>
+<span class="sd">    metapath. This function is a compatibility wrapper allowing</span>
+<span class="sd">    graph_or_hetmat to be either a hetnetpy.hetnet.Graph or hetmatpy.hetmat.HetMat.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetmatpy</span><span class="o">.</span><span class="n">hetmat</span><span class="o">.</span><span class="n">HetMat</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">graph_or_hetmat</span><span class="o">.</span><span class="n">metaedge_to_adjacency_matrix</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">hetnet</span><span class="o">.</span><span class="n">Graph</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">metaedge_to_adjacency_matrix</span><span class="p">(</span>
+            <span class="n">graph_or_hetmat</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"graph_or_hetmat is an unsupported type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">graph_or_hetmat</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.matrix.normalize" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">normalize</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">damping_exponent</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Normalize a 2D numpy.ndarray.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>matrix</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span> or <span title="scipy.sparse">sparse</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>vector</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Vector used for row or column normalization of matrix.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>axis</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>'rows' or 'columns' for which axis to normalize</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>damping_exponent</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>exponent to use in scaling a node's row or column</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/matrix.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">axis</span><span class="p">,</span> <span class="n">damping_exponent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Normalize a 2D numpy.ndarray.</span>
 
 <span class="sd">    Parameters</span>
-
-<span class="sd">    ==========</span>
-
-<span class="sd">    matrix : numpy.ndarray or scipy.sparse</span>
-
-<span class="sd">    vector : numpy.ndarray</span>
-
-<span class="sd">        Vector used for row or column normalization of matrix.</span>
-
-<span class="sd">    axis : str</span>
-
-<span class="sd">        &#39;rows&#39; or &#39;columns&#39; for which axis to normalize</span>
-
-<span class="sd">    damping_exponent : float</span>
-
-<span class="sd">        exponent to use in scaling a node&#39;s row or column</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">assert</span> <span class="kp">matrix</span><span class="o">.</span><span class="kp">ndim</span> <span class="o">==</span> <span class="mi">2</span>
-
-    <span class="k">assert</span> <span class="n">vector</span><span class="o">.</span><span class="kp">ndim</span> <span class="o">==</span> <span class="mi">1</span>
-
-    <span class="k">if</span> <span class="n">damping_exponent</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-
-        <span class="k">return</span> <span class="kp">matrix</span>
-
-    <span class="k">with</span> <span class="n">numpy</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="kp">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
-
-        <span class="n">vector</span> <span class="o">**=</span> <span class="o">-</span><span class="n">damping_exponent</span>
-
-    <span class="n">vector</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="kp">isinf</span><span class="p">(</span><span class="n">vector</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
-
-    <span class="n">vector</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">vector</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="s2">&quot;rows&quot;</span><span class="p">:</span>
-
-        <span class="c1"># equivalent to `vector @ matrix` but returns scipy.sparse.csc not scipy.sparse.csr  # noqa: E501</span>
-
-        <span class="kp">matrix</span> <span class="o">=</span> <span class="p">(</span><span class="kp">matrix</span><span class="o">.</span><span class="kp">transpose</span><span class="p">()</span> <span class="o">@</span> <span class="n">vector</span><span class="p">)</span><span class="o">.</span><span class="kp">transpose</span><span class="p">()</span>
-
-    <span class="k">else</span><span class="p">:</span>
-
-        <span class="kp">matrix</span> <span class="o">=</span> <span class="kp">matrix</span> <span class="o">@</span> <span class="n">vector</span>
-
-    <span class="k">return</span> <span class="kp">matrix</span>
-
-<span class="k">def</span> <span class="nf">copy_array</span><span class="p">(</span><span class="kp">matrix</span><span class="p">,</span> <span class="kp">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="kp">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;Returns a newly allocated array if copy is True&quot;&quot;&quot;</span>
-
-    <span class="k">assert</span> <span class="kp">matrix</span><span class="o">.</span><span class="kp">ndim</span> <span class="o">==</span> <span class="mi">2</span>
-
-    <span class="k">assert</span> <span class="kp">matrix</span><span class="o">.</span><span class="kp">dtype</span> <span class="o">!=</span> <span class="s2">&quot;O&quot;</span>  <span class="c1"># Ensures no empty row</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="kp">matrix</span><span class="p">):</span>
-
-        <span class="k">assert</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">isfinite</span><span class="p">(</span><span class="kp">matrix</span><span class="p">)</span><span class="o">.</span><span class="kp">all</span><span class="p">()</span>  <span class="c1"># Checks NaN and Inf</span>
-
-    <span class="k">try</span><span class="p">:</span>
-
-        <span class="kp">matrix</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># Checks that there is a value in the matrix</span>
-
-    <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
-
-        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">&quot;Array may have empty rows&quot;</span><span class="p">)</span>
-
-    <span class="n">mat_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="kp">matrix</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">mat_type</span> <span class="o">==</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-
-        <span class="n">mat_type</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">array</span>
-
-    <span class="kp">matrix</span> <span class="o">=</span> <span class="n">mat_type</span><span class="p">(</span><span class="kp">matrix</span><span class="p">,</span> <span class="kp">dtype</span><span class="o">=</span><span class="kp">dtype</span><span class="p">,</span> <span class="kp">copy</span><span class="o">=</span><span class="kp">copy</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="kp">matrix</span>
-
-<span class="k">def</span> <span class="nf">permute_matrix</span><span class="p">(</span>
-
-    <span class="n">adjacency_matrix</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">excluded_pair_set</span><span class="o">=</span><span class="nb">set</span><span class="p">(),</span> <span class="kp">seed</span><span class="o">=</span><span class="mi">0</span>
-
-<span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Perform a degree-preserving permutation on a given adjacency matrix. Assumes</span>
-
-<span class="sd">    boolean matrix, and is incompatible with weighted edges.</span>
-
-<span class="sd">    Parameters</span>
-
 <span class="sd">    ----------</span>
-
-<span class="sd">    adjacency_matrix : numpy.ndarray or scipy.sparse</span>
-
-<span class="sd">    directed : bool</span>
-
-<span class="sd">    multiplier : float</span>
-
-<span class="sd">        Number of times to try edge swaps as a fraction of the number of edges.</span>
-
-<span class="sd">        Default is ten times the number of tries as edges.</span>
-
-<span class="sd">    excluded_pair_set : set</span>
-
-<span class="sd">        Pairs of nodes to exclude from the permutation</span>
-
-<span class="sd">    seed : int</span>
-
-<span class="sd">    Returns</span>
-
-<span class="sd">    -------</span>
-
-<span class="sd">    numpy.ndarray or scipy.sparse, list</span>
-
-<span class="sd">        Permuted adjacency matrix of the same type as was passed. List of</span>
-
-<span class="sd">        OrderedDicts of information on the permutations performed.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">edge_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="kp">nonzero</span><span class="p">()))</span>
-
-    <span class="n">permuted_edges</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">permute</span><span class="o">.</span><span class="n">permute_pair_list</span><span class="p">(</span>
-
-        <span class="n">edge_list</span><span class="p">,</span>
-
-        <span class="n">directed</span><span class="o">=</span><span class="n">directed</span><span class="p">,</span>
-
-        <span class="n">multiplier</span><span class="o">=</span><span class="n">multiplier</span><span class="p">,</span>
-
-        <span class="n">excluded_pair_set</span><span class="o">=</span><span class="n">excluded_pair_set</span><span class="p">,</span>
-
-        <span class="kp">seed</span><span class="o">=</span><span class="kp">seed</span><span class="p">,</span>
-
-    <span class="p">)</span>
-
-    <span class="n">edges</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">array</span><span class="p">(</span><span class="n">permuted_edges</span><span class="p">)</span>
-
-    <span class="kp">ones</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="kp">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">),</span> <span class="kp">dtype</span><span class="o">=</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="kp">dtype</span><span class="p">)</span>
-
-    <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span>
-
-        <span class="p">(</span><span class="kp">ones</span><span class="p">,</span> <span class="p">(</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])),</span> <span class="kp">shape</span><span class="o">=</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="kp">shape</span>
-
-    <span class="p">)</span>
-
-    <span class="c1"># Keep the same sparse type as adjacency_matrix</span>
-
-    <span class="k">if</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">):</span>
-
-        <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">)(</span><span class="n">permuted_adjacency</span><span class="p">)</span>
-
+<span class="sd">    matrix : numpy.ndarray or scipy.sparse</span>
+<span class="sd">    vector : numpy.ndarray</span>
+<span class="sd">        Vector used for row or column normalization of matrix.</span>
+<span class="sd">    axis : str</span>
+<span class="sd">        'rows' or 'columns' for which axis to normalize</span>
+<span class="sd">    damping_exponent : float</span>
+<span class="sd">        exponent to use in scaling a node's row or column</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="n">matrix</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">vector</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">damping_exponent</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">matrix</span>
+    <span class="k">with</span> <span class="n">numpy</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">vector</span> <span class="o">**=</span> <span class="o">-</span><span class="n">damping_exponent</span>
+    <span class="n">vector</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">vector</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">vector</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">vector</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="s2">"rows"</span><span class="p">:</span>
+        <span class="c1"># equivalent to `vector @ matrix` but returns scipy.sparse.csc not scipy.sparse.csr</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="p">(</span><span class="n">matrix</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span> <span class="o">@</span> <span class="n">vector</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
-
-        <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="n">permuted_adjacency</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
-
-    <span class="c1"># Ensure node degrees have been preserved</span>
-
-    <span class="k">assert</span> <span class="p">(</span><span class="n">permuted_adjacency</span><span class="o">.</span><span class="kp">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">adjacency_matrix</span><span class="o">.</span><span class="kp">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="kp">all</span><span class="p">()</span>
-
-    <span class="k">assert</span> <span class="p">(</span><span class="n">permuted_adjacency</span><span class="o">.</span><span class="kp">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">adjacency_matrix</span><span class="o">.</span><span class="kp">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="kp">all</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="n">permuted_adjacency</span><span class="p">,</span> <span class="n">stats</span>
-</code></pre></div>
-
-</details>
-<h2 id="functions">Functions</h2>
-<h3 id="copy_array">copy_array</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">copy_array</span><span class="p">(</span>
-    <span class="n">matrix</span><span class="p">,</span>
-    <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">dtype</span><span class="o">=&lt;</span><span class="k">class</span> <span class="err">&#39;</span><span class="nc">numpy</span><span class="o">.</span><span class="n">float64</span><span class="s1">&#39;&gt;</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Returns a newly allocated array if copy is True</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">copy_array</span><span class="ss">(</span><span class="nv">matrix</span>, <span class="nv">copy</span><span class="o">=</span><span class="nv">True</span>, <span class="nv">dtype</span><span class="o">=</span><span class="nv">numpy</span>.<span class="nv">float64</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span><span class="s">Returns a newly allocated array if copy is True</span><span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">assert</span> <span class="nv">matrix</span>.<span class="nv">ndim</span> <span class="o">==</span> <span class="mi">2</span>
-
-    <span class="nv">assert</span> <span class="nv">matrix</span>.<span class="nv">dtype</span> <span class="o">!=</span> <span class="s2">&quot;</span><span class="s">O</span><span class="s2">&quot;</span>  # <span class="nv">Ensures</span> <span class="nv">no</span> <span class="nv">empty</span> <span class="nv">row</span>
-
-    <span class="k">if</span> <span class="nv">not</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">issparse</span><span class="ss">(</span><span class="nv">matrix</span><span class="ss">)</span>:
-
-        <span class="nv">assert</span> <span class="nv">numpy</span>.<span class="nv">isfinite</span><span class="ss">(</span><span class="nv">matrix</span><span class="ss">)</span>.<span class="nv">all</span><span class="ss">()</span>  # <span class="nv">Checks</span> <span class="nv">NaN</span> <span class="nv">and</span> <span class="nv">Inf</span>
-
-    <span class="nv">try</span>:
-
-        <span class="nv">matrix</span>[<span class="mi">0</span>, <span class="mi">0</span>]  # <span class="nv">Checks</span> <span class="nv">that</span> <span class="nv">there</span> <span class="nv">is</span> <span class="nv">a</span> <span class="nv">value</span> <span class="nv">in</span> <span class="nv">the</span> <span class="nv">matrix</span>
-
-    <span class="nv">except</span> <span class="nv">IndexError</span>:
-
-        <span class="nv">raise</span> <span class="nv">AssertionError</span><span class="ss">(</span><span class="s2">&quot;</span><span class="s">Array may have empty rows</span><span class="s2">&quot;</span><span class="ss">)</span>
-
-    <span class="nv">mat_type</span> <span class="o">=</span> <span class="nv">type</span><span class="ss">(</span><span class="nv">matrix</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">mat_type</span> <span class="o">==</span> <span class="nv">numpy</span>.<span class="nv">ndarray</span>:
-
-        <span class="nv">mat_type</span> <span class="o">=</span> <span class="nv">numpy</span>.<span class="nv">array</span>
-
-    <span class="nv">matrix</span> <span class="o">=</span> <span class="nv">mat_type</span><span class="ss">(</span><span class="nv">matrix</span>, <span class="nv">dtype</span><span class="o">=</span><span class="nv">dtype</span>, <span class="nv">copy</span><span class="o">=</span><span class="nv">copy</span><span class="ss">)</span>
-
-    <span class="k">return</span> <span class="nv">matrix</span>
-</code></pre></div>
-
-</details>
-<h3 id="get_node_identifiers">get_node_identifiers</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">get_node_identifiers</span><span class="p">(</span>
-    <span class="n">graph_or_hetmat</span><span class="p">,</span>
-    <span class="n">metanode</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Return node identifiers for a given metanode.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">get_node_identifiers</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">metanode</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">Return</span> <span class="nv">node</span> <span class="nv">identifiers</span> <span class="k">for</span> <span class="nv">a</span> <span class="nv">given</span> <span class="nv">metanode</span>.
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">metanode</span> <span class="o">=</span> <span class="nv">graph_or_hetmat</span>.<span class="nv">metagraph</span>.<span class="nv">get_metanode</span><span class="ss">(</span><span class="nv">metanode</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">isinstance</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">hetmatpy</span>.<span class="nv">hetmat</span>.<span class="nv">HetMat</span><span class="ss">)</span>:
-
-        <span class="k">return</span> <span class="nv">graph_or_hetmat</span>.<span class="nv">get_node_identifiers</span><span class="ss">(</span><span class="nv">metanode</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">isinstance</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">hetnetpy</span>.<span class="nv">hetnet</span>.<span class="nv">Graph</span><span class="ss">)</span>:
-
-        <span class="k">return</span> <span class="nv">hetnetpy</span>.<span class="nv">matrix</span>.<span class="nv">get_node_identifiers</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">metanode</span><span class="ss">)</span>
-
-    <span class="nv">raise</span> <span class="nv">TypeError</span><span class="ss">(</span><span class="nv">f</span><span class="s2">&quot;</span><span class="s">graph_or_hetmat is an unsupported type: {type(graph_or_hetmat)}</span><span class="s2">&quot;</span><span class="ss">)</span>
-</code></pre></div>
-
-</details>
-<h3 id="metaedge_to_adjacency_matrix">metaedge_to_adjacency_matrix</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">metaedge_to_adjacency_matrix</span><span class="p">(</span>
-    <span class="n">graph_or_hetmat</span><span class="p">,</span>
-    <span class="o">*</span><span class="n">args</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Return an adjacency matrix tuple like (rows, cols, matrix) for a specified</p>
-<p>metapath. This function is a compatibility wrapper allowing
-graph_or_hetmat to be either a hetnetpy.hetnet.Graph or hetmatpy.hetmat.HetMat.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">metaedge_to_adjacency_matrix</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="o">*</span><span class="nv">args</span>, <span class="o">**</span><span class="nv">kwargs</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">Return</span> <span class="nv">an</span> <span class="nv">adjacency</span> <span class="nv">matrix</span> <span class="nv">tuple</span> <span class="nv">like</span> <span class="ss">(</span><span class="nv">rows</span>, <span class="nv">cols</span>, <span class="nv">matrix</span><span class="ss">)</span> <span class="k">for</span> <span class="nv">a</span> <span class="nv">specified</span>
-
-    <span class="nv">metapath</span>. <span class="nv">This</span> <span class="nv">function</span> <span class="nv">is</span> <span class="nv">a</span> <span class="nv">compatibility</span> <span class="nv">wrapper</span> <span class="nv">allowing</span>
-
-    <span class="nv">graph_or_hetmat</span> <span class="nv">to</span> <span class="nv">be</span> <span class="nv">either</span> <span class="nv">a</span> <span class="nv">hetnetpy</span>.<span class="nv">hetnet</span>.<span class="nv">Graph</span> <span class="nv">or</span> <span class="nv">hetmatpy</span>.<span class="nv">hetmat</span>.<span class="nv">HetMat</span>.
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="nv">isinstance</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">hetmatpy</span>.<span class="nv">hetmat</span>.<span class="nv">HetMat</span><span class="ss">)</span>:
-
-        <span class="k">return</span> <span class="nv">graph_or_hetmat</span>.<span class="nv">metaedge_to_adjacency_matrix</span><span class="ss">(</span><span class="o">*</span><span class="nv">args</span>, <span class="o">**</span><span class="nv">kwargs</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">isinstance</span><span class="ss">(</span><span class="nv">graph_or_hetmat</span>, <span class="nv">hetnetpy</span>.<span class="nv">hetnet</span>.<span class="nv">Graph</span><span class="ss">)</span>:
-
-        <span class="k">return</span> <span class="nv">hetnetpy</span>.<span class="nv">matrix</span>.<span class="nv">metaedge_to_adjacency_matrix</span><span class="ss">(</span>
-
-            <span class="nv">graph_or_hetmat</span>, <span class="o">*</span><span class="nv">args</span>, <span class="o">**</span><span class="nv">kwargs</span>
-
-        <span class="ss">)</span>
-
-    <span class="nv">raise</span> <span class="nv">TypeError</span><span class="ss">(</span><span class="nv">f</span><span class="s2">&quot;</span><span class="s">graph_or_hetmat is an unsupported type: {type(graph_or_hetmat)}</span><span class="s2">&quot;</span><span class="ss">)</span>
-</code></pre></div>
-
-</details>
-<h3 id="normalize">normalize</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">normalize</span><span class="p">(</span>
-    <span class="n">matrix</span><span class="p">,</span>
-    <span class="n">vector</span><span class="p">,</span>
-    <span class="n">axis</span><span class="p">,</span>
-    <span class="n">damping_exponent</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Normalize a 2D numpy.ndarray.</p>
-<h1 id="parameters">Parameters</h1>
-<p>matrix : numpy.ndarray or scipy.sparse
-vector : numpy.ndarray
-    Vector used for row or column normalization of matrix.
-axis : str
-    'rows' or 'columns' for which axis to normalize
-damping_exponent : float
-    exponent to use in scaling a node's row or column</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">normalize</span><span class="ss">(</span><span class="nv">matrix</span>, <span class="nv">vector</span>, <span class="nv">axis</span>, <span class="nv">damping_exponent</span><span class="ss">)</span>:
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">Normalize</span> <span class="nv">a</span> <span class="mi">2</span><span class="nv">D</span> <span class="nv">numpy</span>.<span class="nv">ndarray</span>.
-
-    <span class="nv">Parameters</span>
-
-    <span class="o">==========</span>
-
-    <span class="nv">matrix</span> : <span class="nv">numpy</span>.<span class="nv">ndarray</span> <span class="nv">or</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>
-
-    <span class="nv">vector</span> : <span class="nv">numpy</span>.<span class="nv">ndarray</span>
-
-        <span class="nv">Vector</span> <span class="nv">used</span> <span class="k">for</span> <span class="nv">row</span> <span class="nv">or</span> <span class="nv">column</span> <span class="nv">normalization</span> <span class="nv">of</span> <span class="nv">matrix</span>.
-
-    <span class="nv">axis</span> : <span class="nv">str</span>
-
-        <span class="s1">&#39;</span><span class="s">rows</span><span class="s1">&#39;</span> <span class="nv">or</span> <span class="s1">&#39;</span><span class="s">columns</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="nv">which</span> <span class="nv">axis</span> <span class="nv">to</span> <span class="nv">normalize</span>
-
-    <span class="nv">damping_exponent</span> : <span class="nv">float</span>
-
-        <span class="nv">exponent</span> <span class="nv">to</span> <span class="nv">use</span> <span class="nv">in</span> <span class="nv">scaling</span> <span class="nv">a</span> <span class="nv">node</span><span class="s1">&#39;</span><span class="s">s row or column</span>
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">assert</span> <span class="nv">matrix</span>.<span class="nv">ndim</span> <span class="o">==</span> <span class="mi">2</span>
-
-    <span class="nv">assert</span> <span class="nv">vector</span>.<span class="nv">ndim</span> <span class="o">==</span> <span class="mi">1</span>
-
-    <span class="k">if</span> <span class="nv">damping_exponent</span> <span class="o">==</span> <span class="mi">0</span>:
-
-        <span class="k">return</span> <span class="nv">matrix</span>
-
-    <span class="nv">with</span> <span class="nv">numpy</span>.<span class="nv">errstate</span><span class="ss">(</span><span class="nv">divide</span><span class="o">=</span><span class="s2">&quot;</span><span class="s">ignore</span><span class="s2">&quot;</span><span class="ss">)</span>:
-
-        <span class="nv">vector</span> <span class="o">**=</span> <span class="o">-</span><span class="nv">damping_exponent</span>
-
-    <span class="nv">vector</span>[<span class="nv">numpy</span>.<span class="nv">isinf</span><span class="ss">(</span><span class="nv">vector</span><span class="ss">)</span>] <span class="o">=</span> <span class="mi">0</span>
-
-    <span class="nv">vector</span> <span class="o">=</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">diags</span><span class="ss">(</span><span class="nv">vector</span><span class="ss">)</span>
-
-    <span class="k">if</span> <span class="nv">axis</span> <span class="o">==</span> <span class="s2">&quot;</span><span class="s">rows</span><span class="s2">&quot;</span>:
-
-        # <span class="nv">equivalent</span> <span class="nv">to</span> `<span class="nv">vector</span> @ <span class="nv">matrix</span>` <span class="nv">but</span> <span class="nv">returns</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">csc</span> <span class="nv">not</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">csr</span>  # <span class="nv">noqa</span>: <span class="nv">E501</span>
-
-        <span class="nv">matrix</span> <span class="o">=</span> <span class="ss">(</span><span class="nv">matrix</span>.<span class="nv">transpose</span><span class="ss">()</span> @ <span class="nv">vector</span><span class="ss">)</span>.<span class="nv">transpose</span><span class="ss">()</span>
-
-    <span class="k">else</span>:
-
-        <span class="nv">matrix</span> <span class="o">=</span> <span class="nv">matrix</span> @ <span class="nv">vector</span>
-
-    <span class="k">return</span> <span class="nv">matrix</span>
-</code></pre></div>
-
-</details>
-<h3 id="permute_matrix">permute_matrix</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">permute_matrix</span><span class="p">(</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">@</span> <span class="n">vector</span>
+    <span class="k">return</span> <span class="n">matrix</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.matrix.permute_matrix" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">permute_matrix</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">multiplier</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">excluded_pair_set</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Perform a degree-preserving permutation on a given adjacency matrix. Assumes
+boolean matrix, and is incompatible with weighted edges.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>adjacency_matrix</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span> or <span title="scipy.sparse">sparse</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>directed</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>multiplier</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of times to try edge swaps as a fraction of the number of edges.
+Default is ten times the number of tries as edges.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>excluded_pair_set</code>
+            </td>
+            <td>
+                  <code><span title="set">set</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pairs of nodes to exclude from the permutation</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="frozenset">frozenset</span>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>(<span title="numpy.ndarray">ndarray</span> or <span title="scipy.sparse">sparse</span>, <span title="list">list</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Permuted adjacency matrix of the same type as was passed. List of
+OrderedDicts of information on the permutations performed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/matrix.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">permute_matrix</span><span class="p">(</span>
     <span class="n">adjacency_matrix</span><span class="p">,</span>
     <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">multiplier</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-    <span class="n">excluded_pair_set</span><span class="o">=</span><span class="nb">set</span><span class="p">(),</span>
-    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span>
-<span class="p">)</span>
-</code></pre></div>
+    <span class="n">excluded_pair_set</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(),</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Perform a degree-preserving permutation on a given adjacency matrix. Assumes</span>
+<span class="sd">    boolean matrix, and is incompatible with weighted edges.</span>
 
-<p>Perform a degree-preserving permutation on a given adjacency matrix. Assumes</p>
-<p>boolean matrix, and is incompatible with weighted edges.</p>
-<p><strong>Parameters:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Description</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>adjacency_matrix</td>
-<td>numpy.ndarray or scipy.sparse</td>
-<td>None</td>
-<td>None</td>
-</tr>
-<tr>
-<td>directed</td>
-<td>bool</td>
-<td>None</td>
-<td>None</td>
-</tr>
-<tr>
-<td>multiplier</td>
-<td>float</td>
-<td>Number of times to try edge swaps as a fraction of the number of edges.</td>
-<td></td>
-</tr>
-<tr>
-<td>Default is ten times the number of tries as edges.</td>
-<td>ten</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>excluded_pair_set</td>
-<td>set</td>
-<td>Pairs of nodes to exclude from the permutation</td>
-<td>None</td>
-</tr>
-<tr>
-<td>seed</td>
-<td>int</td>
-<td>None</td>
-<td>None</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Returns:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>numpy.ndarray or scipy.sparse, list</td>
-<td>Permuted adjacency matrix of the same type as was passed. List of</td>
-</tr>
-<tr>
-<td>OrderedDicts of information on the permutations performed.</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">permute_matrix</span><span class="ss">(</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    adjacency_matrix : numpy.ndarray or scipy.sparse</span>
+<span class="sd">    directed : bool</span>
+<span class="sd">    multiplier : float</span>
+<span class="sd">        Number of times to try edge swaps as a fraction of the number of edges.</span>
+<span class="sd">        Default is ten times the number of tries as edges.</span>
+<span class="sd">    excluded_pair_set : set</span>
+<span class="sd">        Pairs of nodes to exclude from the permutation</span>
+<span class="sd">    seed : int</span>
 
-    <span class="nv">adjacency_matrix</span>, <span class="nv">directed</span><span class="o">=</span><span class="nv">False</span>, <span class="nv">multiplier</span><span class="o">=</span><span class="mi">10</span>, <span class="nv">excluded_pair_set</span><span class="o">=</span><span class="nv">set</span><span class="ss">()</span>, <span class="nv">seed</span><span class="o">=</span><span class="mi">0</span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray or scipy.sparse, list</span>
+<span class="sd">        Permuted adjacency matrix of the same type as was passed. List of</span>
+<span class="sd">        OrderedDicts of information on the permutations performed.</span>
+<span class="sd">    """</span>
+    <span class="n">edge_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()))</span>
+    <span class="n">permuted_edges</span><span class="p">,</span> <span class="n">stats</span> <span class="o">=</span> <span class="n">hetnetpy</span><span class="o">.</span><span class="n">permute</span><span class="o">.</span><span class="n">permute_pair_list</span><span class="p">(</span>
+        <span class="n">edge_list</span><span class="p">,</span>
+        <span class="n">directed</span><span class="o">=</span><span class="n">directed</span><span class="p">,</span>
+        <span class="n">multiplier</span><span class="o">=</span><span class="n">multiplier</span><span class="p">,</span>
+        <span class="n">excluded_pair_set</span><span class="o">=</span><span class="n">excluded_pair_set</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+    <span class="p">)</span>
 
-<span class="ss">)</span>:
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">permuted_edges</span><span class="p">)</span>
+    <span class="n">ones</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">ones</span><span class="p">,</span> <span class="p">(</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">shape</span>
+    <span class="p">)</span>
 
-    <span class="s2">&quot;&quot;&quot;</span>
+    <span class="c1"># Keep the same sparse type as adjacency_matrix</span>
+    <span class="k">if</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">):</span>
+        <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">adjacency_matrix</span><span class="p">)(</span><span class="n">permuted_adjacency</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">permuted_adjacency</span> <span class="o">=</span> <span class="n">permuted_adjacency</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
-    <span class="nv">Perform</span> <span class="nv">a</span> <span class="nv">degree</span><span class="o">-</span><span class="nv">preserving</span> <span class="nv">permutation</span> <span class="nv">on</span> <span class="nv">a</span> <span class="nv">given</span> <span class="nv">adjacency</span> <span class="nv">matrix</span>. <span class="nv">Assumes</span>
+    <span class="c1"># Ensure node degrees have been preserved</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">permuted_adjacency</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">permuted_adjacency</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">adjacency_matrix</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 
-    <span class="nv">boolean</span> <span class="nv">matrix</span>, <span class="nv">and</span> <span class="nv">is</span> <span class="nv">incompatible</span> <span class="nv">with</span> <span class="nv">weighted</span> <span class="nv">edges</span>.
+    <span class="k">return</span> <span class="n">permuted_adjacency</span><span class="p">,</span> <span class="n">stats</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-    <span class="nv">Parameters</span>
+</div>
 
-    <span class="o">----------</span>
 
-    <span class="nv">adjacency_matrix</span> : <span class="nv">numpy</span>.<span class="nv">ndarray</span> <span class="nv">or</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>
 
-    <span class="nv">directed</span> : <span class="nv">bool</span>
+  </div>
 
-    <span class="nv">multiplier</span> : <span class="nv">float</span>
+    </div>
 
-        <span class="nv">Number</span> <span class="nv">of</span> <span class="nv">times</span> <span class="nv">to</span> <span class="nv">try</span> <span class="nv">edge</span> <span class="nv">swaps</span> <span class="nv">as</span> <span class="nv">a</span> <span class="nv">fraction</span> <span class="nv">of</span> <span class="nv">the</span> <span class="nv">number</span> <span class="nv">of</span> <span class="nv">edges</span>.
+</div>
 
-        <span class="nv">Default</span> <span class="nv">is</span> <span class="nv">ten</span> <span class="nv">times</span> <span class="nv">the</span> <span class="nv">number</span> <span class="nv">of</span> <span class="nv">tries</span> <span class="nv">as</span> <span class="nv">edges</span>.
 
-    <span class="nv">excluded_pair_set</span> : <span class="nv">set</span>
 
-        <span class="nv">Pairs</span> <span class="nv">of</span> <span class="nv">nodes</span> <span class="nv">to</span> <span class="nv">exclude</span> <span class="nv">from</span> <span class="nv">the</span> <span class="nv">permutation</span>
 
-    <span class="nv">seed</span> : <span class="nv">int</span>
 
-    <span class="nv">Returns</span>
 
-    <span class="o">-------</span>
 
-    <span class="nv">numpy</span>.<span class="nv">ndarray</span> <span class="nv">or</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>, <span class="nv">list</span>
 
-        <span class="nv">Permuted</span> <span class="nv">adjacency</span> <span class="nv">matrix</span> <span class="nv">of</span> <span class="nv">the</span> <span class="nv">same</span> <span class="nv">type</span> <span class="nv">as</span> <span class="nv">was</span> <span class="nv">passed</span>. <span class="nv">List</span> <span class="nv">of</span>
 
-        <span class="nv">OrderedDicts</span> <span class="nv">of</span> <span class="nv">information</span> <span class="nv">on</span> <span class="nv">the</span> <span class="nv">permutations</span> <span class="nv">performed</span>.
+  
+  
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="nv">edge_list</span> <span class="o">=</span> <span class="nv">list</span><span class="ss">(</span><span class="nv">zip</span><span class="ss">(</span><span class="o">*</span><span class="nv">adjacency_matrix</span>.<span class="nv">nonzero</span><span class="ss">()))</span>
 
-    <span class="nv">permuted_edges</span>, <span class="nv">stats</span> <span class="o">=</span> <span class="nv">hetnetpy</span>.<span class="nv">permute</span>.<span class="nv">permute_pair_list</span><span class="ss">(</span>
 
-        <span class="nv">edge_list</span>,
 
-        <span class="nv">directed</span><span class="o">=</span><span class="nv">directed</span>,
 
-        <span class="nv">multiplier</span><span class="o">=</span><span class="nv">multiplier</span>,
-
-        <span class="nv">excluded_pair_set</span><span class="o">=</span><span class="nv">excluded_pair_set</span>,
-
-        <span class="nv">seed</span><span class="o">=</span><span class="nv">seed</span>,
-
-    <span class="ss">)</span>
-
-    <span class="nv">edges</span> <span class="o">=</span> <span class="nv">numpy</span>.<span class="nv">array</span><span class="ss">(</span><span class="nv">permuted_edges</span><span class="ss">)</span>
-
-    <span class="nv">ones</span> <span class="o">=</span> <span class="nv">numpy</span>.<span class="nv">ones</span><span class="ss">(</span><span class="nv">len</span><span class="ss">(</span><span class="nv">edges</span><span class="ss">)</span>, <span class="nv">dtype</span><span class="o">=</span><span class="nv">adjacency_matrix</span>.<span class="nv">dtype</span><span class="ss">)</span>
-
-    <span class="nv">permuted_adjacency</span> <span class="o">=</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">csc_matrix</span><span class="ss">(</span>
-
-        <span class="ss">(</span><span class="nv">ones</span>, <span class="ss">(</span><span class="nv">edges</span>[:, <span class="mi">0</span>], <span class="nv">edges</span>[:, <span class="mi">1</span>]<span class="ss">))</span>, <span class="nv">shape</span><span class="o">=</span><span class="nv">adjacency_matrix</span>.<span class="nv">shape</span>
-
-    <span class="ss">)</span>
-
-    # <span class="nv">Keep</span> <span class="nv">the</span> <span class="nv">same</span> <span class="nv">sparse</span> <span class="nv">type</span> <span class="nv">as</span> <span class="nv">adjacency_matrix</span>
-
-    <span class="k">if</span> <span class="nv">scipy</span>.<span class="nv">sparse</span>.<span class="nv">issparse</span><span class="ss">(</span><span class="nv">adjacency_matrix</span><span class="ss">)</span>:
-
-        <span class="nv">permuted_adjacency</span> <span class="o">=</span> <span class="nv">type</span><span class="ss">(</span><span class="nv">adjacency_matrix</span><span class="ss">)(</span><span class="nv">permuted_adjacency</span><span class="ss">)</span>
-
-    <span class="k">else</span>:
-
-        <span class="nv">permuted_adjacency</span> <span class="o">=</span> <span class="nv">permuted_adjacency</span>.<span class="nv">toarray</span><span class="ss">()</span>
-
-    # <span class="nv">Ensure</span> <span class="nv">node</span> <span class="nv">degrees</span> <span class="nv">have</span> <span class="nv">been</span> <span class="nv">preserved</span>
-
-    <span class="nv">assert</span> <span class="ss">(</span><span class="nv">permuted_adjacency</span>.<span class="nv">sum</span><span class="ss">(</span><span class="nv">axis</span><span class="o">=</span><span class="mi">1</span><span class="ss">)</span> <span class="o">==</span> <span class="nv">adjacency_matrix</span>.<span class="nv">sum</span><span class="ss">(</span><span class="nv">axis</span><span class="o">=</span><span class="mi">1</span><span class="ss">))</span>.<span class="nv">all</span><span class="ss">()</span>
-
-    <span class="nv">assert</span> <span class="ss">(</span><span class="nv">permuted_adjacency</span>.<span class="nv">sum</span><span class="ss">(</span><span class="nv">axis</span><span class="o">=</span><span class="mi">0</span><span class="ss">)</span> <span class="o">==</span> <span class="nv">adjacency_matrix</span>.<span class="nv">sum</span><span class="ss">(</span><span class="nv">axis</span><span class="o">=</span><span class="mi">0</span><span class="ss">))</span>.<span class="nv">all</span><span class="ss">()</span>
-
-    <span class="k">return</span> <span class="nv">permuted_adjacency</span>, <span class="nv">stats</span>
-</code></pre></div>
-
-</details>
                 
-              
-              
-                
-
-
-              
-            </article>
-          </div>
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <div class="md-footer-nav">
-      <nav class="md-footer-nav__inner md-grid">
-        
-          <a href="../" title="Index" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
-            </div>
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Previous
-                </span>
-                Index
-              </span>
-            </div>
-          </a>
-        
-        
-          <a href="../pipeline/" title="Pipeline" class="md-flex md-footer-nav__link md-footer-nav__link--next" rel="next">
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Next
-                </span>
-                Pipeline
-              </span>
-            </div>
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
-            </div>
-          </a>
-        
-      </nav>
-    </div>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-        Powered by
-        <a href="http://timothycrosley.github.io/portray">portray.</a>
-        You too can
-        <a href="http://timothycrosley.github.io/portray">
-          portray</a>
-        your Python project well using automatic documentation.
-      </div>
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../../..", "features": [], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../../../assets/javascripts/workers/search.f8263e09.min.js", "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.4fc53ad4.min.js"></script>
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":[],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

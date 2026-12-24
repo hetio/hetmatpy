@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,86 +8,97 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Matrix implementations for hetnets and path-count-based measures">
       
+      
+      
+        <link rel="canonical" href="https://hetio.github.io/hetmatpy/reference/hetmatpy/hetmat/archive/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../caching/">
+      
+      
+        
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.2.4, mkdocs-material-7.3.0">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>Archive - hetmatpy</title>
+        <title>archive - hetmatpy</title>
       
-    
-    
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.8b42a75e.min.css">
-      
-        
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.3f5d1f46.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#4cae4f">
-        
-      
-    
     
     
       
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,400i,700%7CRoboto+Mono&display=fallback">
-        <style>:root{--md-text-font-family:"Roboto";--md-code-font-family:"Roboto Mono"}</style>
       
-    
-    
-    
-    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+      
       
 
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
 
     
     
   </head>
   
   
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="" data-md-color-primary="green" data-md-color-accent="lightgreen">
+    <body dir="ltr">
   
-    
-    <script>function __prefix(e){return new URL("../../../..",location).pathname+"."+e}function __get(e,t=localStorage){return JSON.parse(t.getItem(__prefix(e)))}</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#module-hetmatpyhetmatarchive" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
     </div>
     
+    
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="hetmatpy" class="md-header__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -97,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Archive
+              archive
             
           </span>
         </div>
@@ -105,55 +118,37 @@
     </div>
     
     
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-      </label>
+    
+    
       
-<div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
-        </button>
-      </nav>
       
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
+      
     
-    
-      <div class="md-header__source">
-        
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+    <div class="md-header__source">
+      
+        <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -176,26 +171,26 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="hetmatpy" class="md-nav__button md-logo" aria-label="hetmatpy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     hetmatpy
   </label>
   
     <div class="md-nav__source">
-      
-<a href="https://github.com/hetio/hetmatpy/" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/hetio/hetmatpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    hetmatpy
+    hetio/hetmatpy
   </div>
 </a>
     </div>
@@ -204,14 +199,25 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../.." class="md-nav__link">
-        Home
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy: a Python 3 package for matrix operations of hetnets
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -219,243 +225,444 @@
     
       
       
-      
-
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../LICENSE/" class="md-nav__link">
-        License
-      </a>
-    </li>
-  
-
-    
-      
-      
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Reference" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
               
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1" type="checkbox" id="__nav_3_1" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1">
-          Hetmatpy
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmatpy" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_1">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmatpy
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
+    
   
-    <li class="md-nav__item">
-      <a href="../../degree_group/" class="md-nav__link">
-        Degree Group
-      </a>
-    </li>
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
+
+    
+  </span>
+  
   
 
-            
-          
-            
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
               
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../degree_weight/" class="md-nav__link">
-        Degree Weight
-      </a>
-    </li>
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmatpy
 
-            
-          
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
+                
+                  
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../diffusion/" class="md-nav__link">
-        Diffusion
-      </a>
-    </li>
-  
-
-            
-          
-            
-              
   
   
   
     <li class="md-nav__item">
       <a href="../../" class="md-nav__link">
-        Index
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmatpy
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_group
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_weight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  degree_weight
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diffusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  diffusion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../matrix/" class="md-nav__link">
-        Matrix
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  matrix
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../pipeline/" class="md-nav__link">
-        Pipeline
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pipeline
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../testing/" class="md-nav__link">
-        Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  testing
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../xarray/" class="md-nav__link">
-        Xarray
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  xarray
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1_9" type="checkbox" id="__nav_3_1_9" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1_9">
-          Hetmat
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Hetmat" data-md-level="3">
-        <label class="md-nav__title" for="__nav_3_1_9">
-          <span class="md-nav__icon md-icon"></span>
-          Hetmat
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_9" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2_1_9" id="__nav_2_1_9_label" tabindex="0">
             
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_9_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_1_9">
+              <span class="md-nav__icon md-icon"></span>
               
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>hetmat
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  hetmat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
   
   
     
+  
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Archive
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  archive
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
-        Archive
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  archive
+
+    
+  </span>
+  
+  
+
       </a>
       
         
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -464,55 +671,62 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#create_archive" class="md-nav__link">
-    create_archive
+  <a href="#hetmatpy.hetmat.archive.create_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_archive
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#create_archive_by_globs" class="md-nav__link">
-    create_archive_by_globs
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.create_archive_by_globs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_archive_by_globs
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#create_hetmat_archive" class="md-nav__link">
-    create_hetmat_archive
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.create_hetmat_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_hetmat_archive
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#get_archive_info_df" class="md-nav__link">
-    get_archive_info_df
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.get_archive_info_df" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_archive_info_df
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#load_archive" class="md-nav__link">
-    load_archive
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.load_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        load_archive
+      </span>
+    </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -523,52 +737,57 @@
     </li>
   
 
-            
-          
-            
+                
               
+                
+                  
+  
   
   
   
     <li class="md-nav__item">
       <a href="../caching/" class="md-nav__link">
-        Caching
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  caching
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-            
+                
               
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
-        Index
-      </a>
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
+                
+              
+            </ul>
+          </nav>
+        
+      
     </li>
   
 
@@ -583,9 +802,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -594,55 +828,62 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#functions" class="md-nav__link">
-    Functions
-  </a>
-  
-    <nav class="md-nav" aria-label="Functions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#create_archive" class="md-nav__link">
-    create_archive
+  <a href="#hetmatpy.hetmat.archive.create_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_archive
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#create_archive_by_globs" class="md-nav__link">
-    create_archive_by_globs
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.create_archive_by_globs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_archive_by_globs
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#create_hetmat_archive" class="md-nav__link">
-    create_hetmat_archive
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.create_hetmat_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        create_hetmat_archive
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#get_archive_info_df" class="md-nav__link">
-    get_archive_info_df
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.get_archive_info_df" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        get_archive_info_df
+      </span>
+    </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#load_archive" class="md-nav__link">
-    load_archive
+      
+        <li class="md-nav__item">
+  <a href="#hetmatpy.hetmat.archive.load_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        load_archive
+      </span>
+    </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -654,705 +895,495 @@
               </div>
             
           
-          <div class="md-content" data-md-component="content">
-            <article class="md-content__inner md-typeset">
+          
+            <div class="md-content" data-md-component="content">
               
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
-                  <a href="https://github.com/hetio/hetmatpy/edit/main/reference/hetmatpy/hetmat/archive.md" title="Edit this page" class="md-content__button md-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"/></svg>
-                  </a>
-                
-                
-                <h1 id="module-hetmatpyhetmatarchive">Module hetmatpy.hetmat.archive</h1>
-<p>None</p>
-<p>None</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span> <span class="nn">collections</span>
+                  
 
-<span class="kn">import</span> <span class="nn">pathlib</span>
 
-<span class="kn">import</span> <span class="nn">re</span>
+<div class="doc doc-object doc-module">
 
-<span class="kn">import</span> <span class="nn">urllib.request</span>
 
-<span class="kn">import</span> <span class="nn">zipfile</span>
 
-<span class="kn">import</span> <span class="nn">pandas</span>
+<h1 id="hetmatpy.hetmat.archive" class="doc doc-heading">
+            <code>hetmatpy.hetmat.archive</code>
 
-<span class="k">def</span> <span class="nf">create_hetmat_archive</span><span class="p">(</span><span class="n">hetmat</span><span class="p">,</span> <span class="n">destination_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 
-    <span class="sd">&quot;&quot;&quot;</span>
+</h1>
 
-<span class="sd">    Create the minimal archive to store a hetmat (i.e. metagraph, nodes, edges).</span>
+    <div class="doc doc-contents first">
 
-<span class="sd">    If destination_path is None (default), use the same name as the hetmat</span>
 
-<span class="sd">    directory with .zip appended. Returns the destination path.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">if</span> <span class="n">destination_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
 
-        <span class="n">destination_path</span> <span class="o">=</span> <span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span>
 
-            <span class="s2">&quot;..&quot;</span><span class="p">,</span> <span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;.zip&quot;</span>
 
-        <span class="p">)</span>
 
-    <span class="n">create_archive_by_globs</span><span class="p">(</span>
 
-        <span class="n">destination_path</span><span class="o">=</span><span class="n">destination_path</span><span class="p">,</span>
 
-        <span class="n">root_directory</span><span class="o">=</span><span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span>
+<div class="doc doc-children">
 
-        <span class="n">include_globs</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;nodes/*&quot;</span><span class="p">,</span> <span class="s2">&quot;edges/*&quot;</span><span class="p">],</span>
 
-        <span class="n">include_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;metagraph.json&quot;</span><span class="p">],</span>
 
-        <span class="n">zip_mode</span><span class="o">=</span><span class="s2">&quot;w&quot;</span><span class="p">,</span>
 
-    <span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">destination_path</span>
 
-<span class="k">def</span> <span class="nf">create_archive_by_globs</span><span class="p">(</span>
 
-    <span class="n">destination_path</span><span class="p">,</span>
 
-    <span class="n">root_directory</span><span class="p">,</span>
 
-    <span class="n">include_globs</span><span class="o">=</span><span class="p">[],</span>
 
-    <span class="n">exclude_globs</span><span class="o">=</span><span class="p">[],</span>
+<div class="doc doc-object doc-function">
 
-    <span class="n">include_paths</span><span class="o">=</span><span class="p">[],</span>
 
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+<h2 id="hetmatpy.hetmat.archive.create_archive" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_archive</span><span class="p">(</span><span class="n">destination_path</span><span class="p">,</span> <span class="n">root_directory</span><span class="p">,</span> <span class="n">source_paths</span><span class="p">,</span> <span class="n">zip_mode</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_LZMA</span><span class="p">,</span> <span class="n">split_size</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
-<span class="p">):</span>
+</h2>
 
-    <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="sd">    First, paths relative to root_directory are included according to include_globs.</span>
+    <div class="doc doc-contents ">
 
-<span class="sd">    Second, paths relative to root_directory are excluded according to exclude_globs.</span>
-
-<span class="sd">    Finally, paths relative to root_directory are included from include_paths.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">root_directory</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span>
-
-    <span class="n">source_paths</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-
-    <span class="k">for</span> <span class="n">glob</span> <span class="ow">in</span> <span class="n">include_globs</span><span class="p">:</span>
-
-        <span class="n">source_paths</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">root_directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">glob</span><span class="p">))</span>
-
-    <span class="k">for</span> <span class="n">glob</span> <span class="ow">in</span> <span class="n">exclude_globs</span><span class="p">:</span>
-
-        <span class="n">source_paths</span> <span class="o">-=</span> <span class="nb">set</span><span class="p">(</span><span class="n">root_directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">glob</span><span class="p">))</span>
-
-    <span class="n">source_paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">source_paths</span><span class="p">]</span>
-
-    <span class="n">source_paths</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">include_paths</span><span class="p">))</span>
-
-    <span class="k">return</span> <span class="n">create_archive</span><span class="p">(</span><span class="n">destination_path</span><span class="p">,</span> <span class="n">root_directory</span><span class="p">,</span> <span class="n">source_paths</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">create_archive</span><span class="p">(</span>
-
-    <span class="n">destination_path</span><span class="p">,</span>
-
-    <span class="n">root_directory</span><span class="p">,</span>
-
-    <span class="n">source_paths</span><span class="p">,</span>
-
-    <span class="n">zip_mode</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span>
-
-    <span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_LZMA</span><span class="p">,</span>
-
-    <span class="n">split_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-
-<span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Create a zip archive of the source paths at the destination path.</span>
-
-<span class="sd">    source_paths as paths relative to the hetmat root directory.</span>
-
-<span class="sd">    split_size is the max zip file size in GB before spliting the zip into</span>
-
-<span class="sd">    multiple parts. The default of split_size=None suppresses splitting.</span>
-
-<span class="sd">    Returns the paths of files this function has written as a list. The first</span>
-
-<span class="sd">    path is a TSV with information on each archived file.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">root_directory</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span>
-
-    <span class="k">assert</span> <span class="n">zip_mode</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">}</span>
-
-    <span class="n">source_paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">source_paths</span><span class="p">)))</span>
-
-    <span class="n">destination_path</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">destination_path</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">split_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-
-        <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span>
-
-    <span class="k">else</span><span class="p">:</span>
-
-        <span class="n">zip_path_formatter</span> <span class="o">=</span> <span class="p">(</span>
-
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">destination_path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">-</span><span class="se">{{</span><span class="s2">:04d</span><span class="se">}}</span><span class="si">{</span><span class="n">destination_path</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span>
-
-        <span class="p">)</span>
-
-        <span class="n">split_num</span> <span class="o">=</span> <span class="mi">0</span>
-
-        <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span>
-
-    <span class="n">zip_paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">zip_path</span><span class="p">]</span>
-
-    <span class="n">zip_file</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">compression</span><span class="p">)</span>
-
-    <span class="k">for</span> <span class="n">source_path</span> <span class="ow">in</span> <span class="n">source_paths</span><span class="p">:</span>
-
-        <span class="n">source_fs_path</span> <span class="o">=</span> <span class="n">root_directory</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">split_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-
-            <span class="n">fs_size_gb</span> <span class="o">=</span> <span class="n">source_fs_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e9</span>
-
-            <span class="n">zip_size_gb</span> <span class="o">=</span> <span class="n">zip_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e9</span>
-
-            <span class="k">if</span> <span class="n">zip_file</span><span class="o">.</span><span class="n">namelist</span><span class="p">()</span> <span class="ow">and</span> <span class="n">zip_size_gb</span> <span class="o">+</span> <span class="n">fs_size_gb</span> <span class="o">&gt;</span> <span class="n">split_size</span><span class="p">:</span>
-
-                <span class="n">zip_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-
-                <span class="n">split_num</span> <span class="o">+=</span> <span class="mi">1</span>
-
-                <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span>
-
-                <span class="n">zip_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span>
-
-                <span class="n">zip_file</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span>
-
-                    <span class="n">zip_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">compression</span>
-
-                <span class="p">)</span>
-
-        <span class="n">zip_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">source_fs_path</span><span class="p">,</span> <span class="n">source_path</span><span class="p">)</span>
-
-    <span class="n">zip_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-
-    <span class="n">info_df</span> <span class="o">=</span> <span class="n">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">)</span>
-
-    <span class="n">info_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">destination_path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;-info.tsv&quot;</span><span class="p">)</span>
-
-    <span class="n">info_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">info_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="p">[</span><span class="n">info_path</span><span class="p">]</span> <span class="o">+</span> <span class="n">zip_paths</span>
-
-<span class="k">def</span> <span class="nf">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Return member file info for a list of zip archives.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
-
-        <span class="s2">&quot;filename&quot;</span><span class="p">,</span>
-
-        <span class="s2">&quot;file_size&quot;</span><span class="p">,</span>
-
-        <span class="s2">&quot;compress_type&quot;</span><span class="p">,</span>
-
-        <span class="s2">&quot;compress_size&quot;</span><span class="p">,</span>
-
-        <span class="s2">&quot;CRC&quot;</span><span class="p">,</span>
-
-    <span class="p">]</span>
-
-    <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-
-    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">zip_paths</span><span class="p">:</span>
-
-        <span class="n">path</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-
-        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
-
-            <span class="n">infolist</span> <span class="o">=</span> <span class="n">zip_file</span><span class="o">.</span><span class="n">infolist</span><span class="p">()</span>
-
-        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">infolist</span><span class="p">:</span>
-
-            <span class="n">row</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">OrderedDict</span><span class="p">()</span>
-
-            <span class="n">row</span><span class="p">[</span><span class="s2">&quot;archive&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span>
-
-            <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
-
-                <span class="n">row</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
-
-            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-
-    <span class="n">info_df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-
-    <span class="n">info_df</span><span class="o">.</span><span class="n">compress_type</span> <span class="o">=</span> <span class="n">info_df</span><span class="o">.</span><span class="n">compress_type</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">zipfile</span><span class="o">.</span><span class="n">compressor_names</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">info_df</span>
-
-<span class="k">def</span> <span class="nf">load_archive</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">destination_dir</span><span class="p">,</span> <span class="n">source_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-
-    <span class="sd">&quot;&quot;&quot;</span>
-
-<span class="sd">    Extract the paths from an archive into the specified hetmat directory.</span>
-
-<span class="sd">    If source_paths=None, all zipped files are extracted. Pass source_paths</span>
-
-<span class="sd">    a list of specific paths within the zipfile to extract only those members.</span>
-
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">is_url</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span>
-
-        <span class="s2">&quot;^(http|ftp)s?://&quot;</span><span class="p">,</span> <span class="n">archive_path</span>
-
-    <span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">is_url</span><span class="p">:</span>
-
-        <span class="n">archive_path</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span>
-
-    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
-
-        <span class="n">zip_file</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">destination_dir</span><span class="p">,</span> <span class="n">members</span><span class="o">=</span><span class="n">source_paths</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">is_url</span><span class="p">:</span>
-
-        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlcleanup</span><span class="p">()</span>
-</code></pre></div>
-
-</details>
-<h2 id="functions">Functions</h2>
-<h3 id="create_archive">create_archive</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">create_archive</span><span class="p">(</span>
-    <span class="n">destination_path</span><span class="p">,</span>
-    <span class="n">root_directory</span><span class="p">,</span>
-    <span class="n">source_paths</span><span class="p">,</span>
-    <span class="n">zip_mode</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span>
-    <span class="n">compression</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
-    <span class="n">split_size</span><span class="o">=</span><span class="kc">None</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Create a zip archive of the source paths at the destination path.</p>
-<p>source_paths as paths relative to the hetmat root directory.
+        <p>Create a zip archive of the source paths at the destination path.
+source_paths as paths relative to the hetmat root directory.
 split_size is the max zip file size in GB before spliting the zip into
 multiple parts. The default of split_size=None suppresses splitting.
 Returns the paths of files this function has written as a list. The first
 path is a TSV with information on each archived file.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">create_archive</span><span class="p">(</span><span class="w"></span>
 
-<span class="w">    </span><span class="n">destination_path</span><span class="p">,</span><span class="w"></span>
 
-<span class="w">    </span><span class="n">root_directory</span><span class="p">,</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">source_paths</span><span class="p">,</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">zip_mode</span><span class="o">=</span><span class="ss">&quot;x&quot;</span><span class="p">,</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="p">.</span><span class="n">ZIP_LZMA</span><span class="p">,</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">split_size</span><span class="o">=</span><span class="k">None</span><span class="p">,</span><span class="w"></span>
-
-<span class="p">)</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">    </span><span class="ss">&quot;&quot;&quot;</span>
-
-<span class="ss">    Create a zip archive of the source paths at the destination path.</span>
-
-<span class="ss">    source_paths as paths relative to the hetmat root directory.</span>
-
-<span class="ss">    split_size is the max zip file size in GB before spliting the zip into</span>
-
-<span class="ss">    multiple parts. The default of split_size=None suppresses splitting.</span>
-
-<span class="ss">    Returns the paths of files this function has written as a list. The first</span>
-
-<span class="ss">    path is a TSV with information on each archived file.</span>
-
-<span class="ss">    &quot;&quot;&quot;</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">root_directory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pathlib</span><span class="p">.</span><span class="k">Path</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">assert</span><span class="w"> </span><span class="n">zip_mode</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="err">{</span><span class="ss">&quot;w&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;a&quot;</span><span class="err">}</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">source_paths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sorted</span><span class="p">(</span><span class="k">set</span><span class="p">(</span><span class="k">map</span><span class="p">(</span><span class="nf">str</span><span class="p">,</span><span class="w"> </span><span class="n">source_paths</span><span class="p">)))</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">destination_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pathlib</span><span class="p">.</span><span class="k">Path</span><span class="p">(</span><span class="n">destination_path</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">split_size</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">None</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">zip_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destination_path</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">else</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">zip_path_formatter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="w"></span>
-
-<span class="w">            </span><span class="n">f</span><span class="ss">&quot;{destination_path.stem}-{{:04d}}{destination_path.suffix}&quot;</span><span class="p">.</span><span class="nf">format</span><span class="w"></span>
-
-<span class="w">        </span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">split_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">zip_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destination_path</span><span class="p">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">zip_paths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">zip_path</span><span class="o">]</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">zip_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zipfile</span><span class="p">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span><span class="w"> </span><span class="n">compression</span><span class="o">=</span><span class="n">compression</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">source_path</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">source_paths</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">source_fs_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">root_directory</span><span class="p">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">split_size</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="k">None</span><span class="err">:</span><span class="w"></span>
-
-<span class="w">            </span><span class="n">fs_size_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source_fs_path</span><span class="p">.</span><span class="n">stat</span><span class="p">().</span><span class="n">st_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e9</span><span class="w"></span>
-
-<span class="w">            </span><span class="n">zip_size_gb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zip_path</span><span class="p">.</span><span class="n">stat</span><span class="p">().</span><span class="n">st_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e9</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">zip_file</span><span class="p">.</span><span class="n">namelist</span><span class="p">()</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">zip_size_gb</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fs_size_gb</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nl">split_size</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">                </span><span class="n">zip_file</span><span class="p">.</span><span class="k">close</span><span class="p">()</span><span class="w"></span>
-
-<span class="w">                </span><span class="n">split_num</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
-
-<span class="w">                </span><span class="n">zip_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destination_path</span><span class="p">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span><span class="w"></span>
-
-<span class="w">                </span><span class="n">zip_paths</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">                </span><span class="n">zip_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zipfile</span><span class="p">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="w"></span>
-
-<span class="w">                    </span><span class="n">zip_path</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span><span class="w"> </span><span class="n">compression</span><span class="o">=</span><span class="n">compression</span><span class="w"></span>
-
-<span class="w">                </span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="n">zip_file</span><span class="p">.</span><span class="k">write</span><span class="p">(</span><span class="n">source_fs_path</span><span class="p">,</span><span class="w"> </span><span class="n">source_path</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">zip_file</span><span class="p">.</span><span class="k">close</span><span class="p">()</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">info_df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">info_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destination_path</span><span class="p">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">destination_path</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="ss">&quot;-info.tsv&quot;</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">info_df</span><span class="p">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">info_path</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="ss">&quot;\t&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">index</span><span class="o">=</span><span class="k">False</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">[</span><span class="n">info_path</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zip_paths</span><span class="w"></span>
-</code></pre></div>
-
-</details>
-<h3 id="create_archive_by_globs">create_archive_by_globs</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">create_archive_by_globs</span><span class="p">(</span>
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/hetmat/archive.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_archive</span><span class="p">(</span>
     <span class="n">destination_path</span><span class="p">,</span>
     <span class="n">root_directory</span><span class="p">,</span>
-    <span class="n">include_globs</span><span class="o">=</span><span class="p">[],</span>
-    <span class="n">exclude_globs</span><span class="o">=</span><span class="p">[],</span>
-    <span class="n">include_paths</span><span class="o">=</span><span class="p">[],</span>
-    <span class="o">**</span><span class="n">kwargs</span>
-<span class="p">)</span>
-</code></pre></div>
+    <span class="n">source_paths</span><span class="p">,</span>
+    <span class="n">zip_mode</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span>
+    <span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_LZMA</span><span class="p">,</span>
+    <span class="n">split_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a zip archive of the source paths at the destination path.</span>
+<span class="sd">    source_paths as paths relative to the hetmat root directory.</span>
+<span class="sd">    split_size is the max zip file size in GB before spliting the zip into</span>
+<span class="sd">    multiple parts. The default of split_size=None suppresses splitting.</span>
+<span class="sd">    Returns the paths of files this function has written as a list. The first</span>
+<span class="sd">    path is a TSV with information on each archived file.</span>
+<span class="sd">    """</span>
+    <span class="n">root_directory</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">zip_mode</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"w"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">}</span>
+    <span class="n">source_paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">source_paths</span><span class="p">)))</span>
+    <span class="n">destination_path</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">destination_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">split_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">zip_path_formatter</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">destination_path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">-</span><span class="se">{{</span><span class="s2">:04d</span><span class="se">}}</span><span class="si">{</span><span class="n">destination_path</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span>
+        <span class="p">)</span>
+        <span class="n">split_num</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span>
+    <span class="n">zip_paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">zip_path</span><span class="p">]</span>
+    <span class="n">zip_file</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">compression</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">source_path</span> <span class="ow">in</span> <span class="n">source_paths</span><span class="p">:</span>
+        <span class="n">source_fs_path</span> <span class="o">=</span> <span class="n">root_directory</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">source_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">split_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">fs_size_gb</span> <span class="o">=</span> <span class="n">source_fs_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e9</span>
+            <span class="n">zip_size_gb</span> <span class="o">=</span> <span class="n">zip_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">/</span> <span class="mf">1e9</span>
+            <span class="k">if</span> <span class="n">zip_file</span><span class="o">.</span><span class="n">namelist</span><span class="p">()</span> <span class="ow">and</span> <span class="n">zip_size_gb</span> <span class="o">+</span> <span class="n">fs_size_gb</span> <span class="o">&gt;</span> <span class="n">split_size</span><span class="p">:</span>
+                <span class="n">zip_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+                <span class="n">split_num</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">zip_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">zip_path_formatter</span><span class="p">(</span><span class="n">split_num</span><span class="p">))</span>
+                <span class="n">zip_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span>
+                <span class="n">zip_file</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span>
+                    <span class="n">zip_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">zip_mode</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">compression</span>
+                <span class="p">)</span>
+        <span class="n">zip_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">source_fs_path</span><span class="p">,</span> <span class="n">source_path</span><span class="p">)</span>
+    <span class="n">zip_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="n">info_df</span> <span class="o">=</span> <span class="n">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">)</span>
+    <span class="n">info_path</span> <span class="o">=</span> <span class="n">destination_path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">destination_path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"-info.tsv"</span><span class="p">)</span>
+    <span class="n">info_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">info_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">info_path</span><span class="p">]</span> <span class="o">+</span> <span class="n">zip_paths</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-<p>First, paths relative to root_directory are included according to include_globs.</p>
-<p>Second, paths relative to root_directory are excluded according to exclude_globs.
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="hetmatpy.hetmat.archive.create_archive_by_globs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_archive_by_globs</span><span class="p">(</span><span class="n">destination_path</span><span class="p">,</span> <span class="n">root_directory</span><span class="p">,</span> <span class="n">include_globs</span><span class="o">=</span><span class="p">(),</span> <span class="n">exclude_globs</span><span class="o">=</span><span class="p">(),</span> <span class="n">include_paths</span><span class="o">=</span><span class="p">(),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>First, paths relative to root_directory are included according to include_globs.
+Second, paths relative to root_directory are excluded according to exclude_globs.
 Finally, paths relative to root_directory are included from include_paths.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">create_archive_by_globs</span><span class="ss">(</span>
 
-    <span class="nv">destination_path</span>,
 
-    <span class="nv">root_directory</span>,
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/hetmat/archive.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_archive_by_globs</span><span class="p">(</span>
+    <span class="n">destination_path</span><span class="p">,</span>
+    <span class="n">root_directory</span><span class="p">,</span>
+    <span class="n">include_globs</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">exclude_globs</span><span class="o">=</span><span class="p">(),</span>
+    <span class="n">include_paths</span><span class="o">=</span><span class="p">(),</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    First, paths relative to root_directory are included according to include_globs.</span>
+<span class="sd">    Second, paths relative to root_directory are excluded according to exclude_globs.</span>
+<span class="sd">    Finally, paths relative to root_directory are included from include_paths.</span>
+<span class="sd">    """</span>
+    <span class="n">root_directory</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span>
+    <span class="n">source_paths</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">glob</span> <span class="ow">in</span> <span class="n">include_globs</span><span class="p">:</span>
+        <span class="n">source_paths</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">root_directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">glob</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">glob</span> <span class="ow">in</span> <span class="n">exclude_globs</span><span class="p">:</span>
+        <span class="n">source_paths</span> <span class="o">-=</span> <span class="nb">set</span><span class="p">(</span><span class="n">root_directory</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">glob</span><span class="p">))</span>
+    <span class="n">source_paths</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root_directory</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">source_paths</span><span class="p">]</span>
+    <span class="n">source_paths</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">include_paths</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">create_archive</span><span class="p">(</span><span class="n">destination_path</span><span class="p">,</span> <span class="n">root_directory</span><span class="p">,</span> <span class="n">source_paths</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-    <span class="nv">include_globs</span><span class="o">=</span>[],
+</div>
 
-    <span class="nv">exclude_globs</span><span class="o">=</span>[],
+<div class="doc doc-object doc-function">
 
-    <span class="nv">include_paths</span><span class="o">=</span>[],
 
-    <span class="o">**</span><span class="nv">kwargs</span>,
+<h2 id="hetmatpy.hetmat.archive.create_hetmat_archive" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">create_hetmat_archive</span><span class="p">(</span><span class="n">hetmat</span><span class="p">,</span> <span class="n">destination_path</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
-<span class="ss">)</span>:
+</h2>
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="nv">First</span>, <span class="nv">paths</span> <span class="nv">relative</span> <span class="nv">to</span> <span class="nv">root_directory</span> <span class="nv">are</span> <span class="nv">included</span> <span class="nv">according</span> <span class="nv">to</span> <span class="nv">include_globs</span>.
+    <div class="doc doc-contents ">
 
-    <span class="nv">Second</span>, <span class="nv">paths</span> <span class="nv">relative</span> <span class="nv">to</span> <span class="nv">root_directory</span> <span class="nv">are</span> <span class="nv">excluded</span> <span class="nv">according</span> <span class="nv">to</span> <span class="nv">exclude_globs</span>.
-
-    <span class="nv">Finally</span>, <span class="nv">paths</span> <span class="nv">relative</span> <span class="nv">to</span> <span class="nv">root_directory</span> <span class="nv">are</span> <span class="nv">included</span> <span class="nv">from</span> <span class="nv">include_paths</span>.
-
-    <span class="s2">&quot;&quot;&quot;</span>
-
-    <span class="nv">root_directory</span> <span class="o">=</span> <span class="nv">pathlib</span>.<span class="nv">Path</span><span class="ss">(</span><span class="nv">root_directory</span><span class="ss">)</span>
-
-    <span class="nv">source_paths</span> <span class="o">=</span> <span class="nv">set</span><span class="ss">()</span>
-
-    <span class="k">for</span> <span class="nv">glob</span> <span class="nv">in</span> <span class="nv">include_globs</span>:
-
-        <span class="nv">source_paths</span> <span class="o">|=</span> <span class="nv">set</span><span class="ss">(</span><span class="nv">root_directory</span>.<span class="nv">glob</span><span class="ss">(</span><span class="nv">glob</span><span class="ss">))</span>
-
-    <span class="k">for</span> <span class="nv">glob</span> <span class="nv">in</span> <span class="nv">exclude_globs</span>:
-
-        <span class="nv">source_paths</span> <span class="o">-=</span> <span class="nv">set</span><span class="ss">(</span><span class="nv">root_directory</span>.<span class="nv">glob</span><span class="ss">(</span><span class="nv">glob</span><span class="ss">))</span>
-
-    <span class="nv">source_paths</span> <span class="o">=</span> [<span class="nv">path</span>.<span class="nv">relative_to</span><span class="ss">(</span><span class="nv">root_directory</span><span class="ss">)</span> <span class="k">for</span> <span class="nv">path</span> <span class="nv">in</span> <span class="nv">source_paths</span>]
-
-    <span class="nv">source_paths</span>.<span class="nv">extend</span><span class="ss">(</span><span class="nv">map</span><span class="ss">(</span><span class="nv">pathlib</span>.<span class="nv">Path</span>, <span class="nv">include_paths</span><span class="ss">))</span>
-
-    <span class="k">return</span> <span class="nv">create_archive</span><span class="ss">(</span><span class="nv">destination_path</span>, <span class="nv">root_directory</span>, <span class="nv">source_paths</span>, <span class="o">**</span><span class="nv">kwargs</span><span class="ss">)</span>
-</code></pre></div>
-
-</details>
-<h3 id="create_hetmat_archive">create_hetmat_archive</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">create_hetmat_archive</span><span class="p">(</span>
-    <span class="n">hetmat</span><span class="p">,</span>
-    <span class="n">destination_path</span><span class="o">=</span><span class="kc">None</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Create the minimal archive to store a hetmat (i.e. metagraph, nodes, edges).</p>
-<p>If destination_path is None (default), use the same name as the hetmat
+        <p>Create the minimal archive to store a hetmat (i.e. metagraph, nodes, edges).
+If destination_path is None (default), use the same name as the hetmat
 directory with .zip appended. Returns the destination path.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="nv">def</span> <span class="nv">create_hetmat_archive</span><span class="ss">(</span><span class="nv">hetmat</span>, <span class="nv">destination_path</span><span class="o">=</span><span class="nv">None</span><span class="ss">)</span>:
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="nv">Create</span> <span class="nv">the</span> <span class="nv">minimal</span> <span class="nv">archive</span> <span class="nv">to</span> <span class="nv">store</span> <span class="nv">a</span> <span class="nv">hetmat</span> <span class="ss">(</span><span class="nv">i</span>.<span class="nv">e</span>. <span class="nv">metagraph</span>, <span class="nv">nodes</span>, <span class="nv">edges</span><span class="ss">)</span>.
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/hetmat/archive.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_hetmat_archive</span><span class="p">(</span><span class="n">hetmat</span><span class="p">,</span> <span class="n">destination_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create the minimal archive to store a hetmat (i.e. metagraph, nodes, edges).</span>
+<span class="sd">    If destination_path is None (default), use the same name as the hetmat</span>
+<span class="sd">    directory with .zip appended. Returns the destination path.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">destination_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">destination_path</span> <span class="o">=</span> <span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span>
+            <span class="s2">".."</span><span class="p">,</span> <span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">absolute</span><span class="p">()</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".zip"</span>
+        <span class="p">)</span>
+    <span class="n">create_archive_by_globs</span><span class="p">(</span>
+        <span class="n">destination_path</span><span class="o">=</span><span class="n">destination_path</span><span class="p">,</span>
+        <span class="n">root_directory</span><span class="o">=</span><span class="n">hetmat</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span>
+        <span class="n">include_globs</span><span class="o">=</span><span class="p">[</span><span class="s2">"nodes/*"</span><span class="p">,</span> <span class="s2">"edges/*"</span><span class="p">],</span>
+        <span class="n">include_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">"metagraph.json"</span><span class="p">],</span>
+        <span class="n">zip_mode</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">destination_path</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-    <span class="k">If</span> <span class="nv">destination_path</span> <span class="nv">is</span> <span class="nv">None</span> <span class="ss">(</span><span class="nv">default</span><span class="ss">)</span>, <span class="nv">use</span> <span class="nv">the</span> <span class="nv">same</span> <span class="nv">name</span> <span class="nv">as</span> <span class="nv">the</span> <span class="nv">hetmat</span>
+</div>
 
-    <span class="nv">directory</span> <span class="nv">with</span> .<span class="nv">zip</span> <span class="nv">appended</span>. <span class="nv">Returns</span> <span class="nv">the</span> <span class="nv">destination</span> <span class="nv">path</span>.
+<div class="doc doc-object doc-function">
 
-    <span class="s2">&quot;&quot;&quot;</span>
 
-    <span class="k">if</span> <span class="nv">destination_path</span> <span class="nv">is</span> <span class="nv">None</span>:
+<h2 id="hetmatpy.hetmat.archive.get_archive_info_df" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">)</span></code>
 
-        <span class="nv">destination_path</span> <span class="o">=</span> <span class="nv">hetmat</span>.<span class="nv">directory</span>.<span class="nv">joinpath</span><span class="ss">(</span>
+</h2>
 
-            <span class="s2">&quot;</span><span class="s">..</span><span class="s2">&quot;</span>, <span class="nv">hetmat</span>.<span class="nv">directory</span>.<span class="nv">absolute</span><span class="ss">()</span>.<span class="nv">name</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s">.zip</span><span class="s2">&quot;</span>
 
-        <span class="ss">)</span>
+    <div class="doc doc-contents ">
 
-    <span class="nv">create_archive_by_globs</span><span class="ss">(</span>
+        <p>Return member file info for a list of zip archives.</p>
 
-        <span class="nv">destination_path</span><span class="o">=</span><span class="nv">destination_path</span>,
 
-        <span class="nv">root_directory</span><span class="o">=</span><span class="nv">hetmat</span>.<span class="nv">directory</span>,
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/hetmat/archive.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return member file info for a list of zip archives.</span>
+<span class="sd">    """</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"filename"</span><span class="p">,</span>
+        <span class="s2">"file_size"</span><span class="p">,</span>
+        <span class="s2">"compress_type"</span><span class="p">,</span>
+        <span class="s2">"compress_size"</span><span class="p">,</span>
+        <span class="s2">"CRC"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">zip_paths</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
+            <span class="n">infolist</span> <span class="o">=</span> <span class="n">zip_file</span><span class="o">.</span><span class="n">infolist</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">infolist</span><span class="p">:</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">OrderedDict</span><span class="p">()</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"archive"</span><span class="p">]</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span>
+            <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+                <span class="n">row</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="n">info_df</span> <span class="o">=</span> <span class="n">pandas</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="c1"># typeshed omits compressor_names</span>
+    <span class="n">compressor_names</span> <span class="o">=</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">compressor_names</span>  <span class="c1"># ty: ignore[missing-attribute]</span>
+    <span class="n">info_df</span><span class="o">.</span><span class="n">compress_type</span> <span class="o">=</span> <span class="n">info_df</span><span class="o">.</span><span class="n">compress_type</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">compressor_names</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">info_df</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-        <span class="nv">include_globs</span><span class="o">=</span>[<span class="s2">&quot;</span><span class="s">nodes/*</span><span class="s2">&quot;</span>, <span class="s2">&quot;</span><span class="s">edges/*</span><span class="s2">&quot;</span>],
+</div>
 
-        <span class="nv">include_paths</span><span class="o">=</span>[<span class="s2">&quot;</span><span class="s">metagraph.json</span><span class="s2">&quot;</span>],
+<div class="doc doc-object doc-function">
 
-        <span class="nv">zip_mode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s">w</span><span class="s2">&quot;</span>,
 
-    <span class="ss">)</span>
+<h2 id="hetmatpy.hetmat.archive.load_archive" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_archive</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">destination_dir</span><span class="p">,</span> <span class="n">source_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
-    <span class="k">return</span> <span class="nv">destination_path</span>
-</code></pre></div>
+</h2>
 
-</details>
-<h3 id="get_archive_info_df">get_archive_info_df</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">get_archive_info_df</span><span class="p">(</span>
-    <span class="n">zip_paths</span>
-<span class="p">)</span>
-</code></pre></div>
 
-<p>Return member file info for a list of zip archives.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">get_archive_info_df</span><span class="p">(</span><span class="n">zip_paths</span><span class="p">)</span><span class="err">:</span><span class="w"></span>
+    <div class="doc doc-contents ">
 
-<span class="w">    </span><span class="ss">&quot;&quot;&quot;</span>
-
-<span class="ss">    Return member file info for a list of zip archives.</span>
-
-<span class="ss">    &quot;&quot;&quot;</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n"></span>
-
-<span class="n">        &quot;filename&quot;,</span>
-
-<span class="n">        &quot;file_size&quot;,</span>
-
-<span class="n">        &quot;compress_type&quot;,</span>
-
-<span class="n">        &quot;compress_size&quot;,</span>
-
-<span class="n">        &quot;CRC&quot;,</span>
-
-<span class="n">    </span><span class="o">]</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">()</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="k">path</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">zip_paths</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pathlib</span><span class="p">.</span><span class="k">Path</span><span class="p">(</span><span class="k">path</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">with</span><span class="w"> </span><span class="n">zipfile</span><span class="p">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="k">path</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nl">zip_file</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">            </span><span class="n">infolist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zip_file</span><span class="p">.</span><span class="n">infolist</span><span class="p">()</span><span class="w"></span>
-
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">infolist</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">collections</span><span class="p">.</span><span class="n">OrderedDict</span><span class="p">()</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">row</span><span class="o">[</span><span class="n">&quot;archive&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">path</span><span class="p">.</span><span class="n">name</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">field</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">fields</span><span class="p">:</span><span class="w"></span>
-
-<span class="w">                </span><span class="k">row</span><span class="o">[</span><span class="n">field</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getattr</span><span class="p">(</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">            </span><span class="k">rows</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="k">row</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">info_df</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pandas</span><span class="p">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="k">rows</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="n">info_df</span><span class="p">.</span><span class="n">compress_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info_df</span><span class="p">.</span><span class="n">compress_type</span><span class="p">.</span><span class="k">map</span><span class="p">(</span><span class="n">zipfile</span><span class="p">.</span><span class="n">compressor_names</span><span class="p">)</span><span class="w"></span>
-
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">info_df</span><span class="w"></span>
-</code></pre></div>
-
-</details>
-<h3 id="load_archive">load_archive</h3>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">load_archive</span><span class="p">(</span>
-    <span class="n">archive_path</span><span class="p">,</span>
-    <span class="n">destination_dir</span><span class="p">,</span>
-    <span class="n">source_paths</span><span class="o">=</span><span class="kc">None</span>
-<span class="p">)</span>
-</code></pre></div>
-
-<p>Extract the paths from an archive into the specified hetmat directory.</p>
-<p>If source_paths=None, all zipped files are extracted. Pass source_paths
+        <p>Extract the paths from an archive into the specified hetmat directory.
+If source_paths=None, all zipped files are extracted. Pass source_paths
 a list of specific paths within the zipfile to extract only those members.</p>
-<details class="example">
-<summary>View Source</summary>
-<div class="codehilite"><pre><span></span><code><span class="n">def</span><span class="w"> </span><span class="n">load_archive</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span><span class="w"> </span><span class="n">destination_dir</span><span class="p">,</span><span class="w"> </span><span class="n">source_paths</span><span class="o">=</span><span class="n">None</span><span class="p">):</span><span class="w"></span>
 
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>hetmatpy/hetmat/archive.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_archive</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">destination_dir</span><span class="p">,</span> <span class="n">source_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract the paths from an archive into the specified hetmat directory.</span>
-
 <span class="sd">    If source_paths=None, all zipped files are extracted. Pass source_paths</span>
-
 <span class="sd">    a list of specific paths within the zipfile to extract only those members.</span>
+<span class="sd">    """</span>
+    <span class="n">is_url</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span>
+        <span class="s2">"^(http|ftp)s?://"</span><span class="p">,</span> <span class="n">archive_path</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_url</span><span class="p">:</span>
+        <span class="n">archive_path</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_file</span><span class="p">:</span>
+        <span class="n">zip_file</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">destination_dir</span><span class="p">,</span> <span class="n">members</span><span class="o">=</span><span class="n">source_paths</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_url</span><span class="p">:</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlcleanup</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
 
-<span class="sd">    &quot;&quot;&quot;</span><span class="w"></span>
+</div>
 
-<span class="w">    </span><span class="n">is_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isinstance</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span><span class="w"> </span><span class="nb">str</span><span class="p">)</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">re</span><span class="o">.</span><span class="k">match</span><span class="p">(</span><span class="w"></span>
 
-<span class="w">        </span><span class="s2">&quot;^(http|ftp)s?://&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">archive_path</span><span class="w"></span>
 
-<span class="w">    </span><span class="p">)</span><span class="w"></span>
+  </div>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">is_url</span><span class="p">:</span><span class="w"></span>
+    </div>
 
-<span class="w">        </span><span class="n">archive_path</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span><span class="w"></span>
+</div>
 
-<span class="w">    </span><span class="n">with</span><span class="w"> </span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">archive_path</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">zip_file</span><span class="p">:</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">zip_file</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">destination_dir</span><span class="p">,</span><span class="w"> </span><span class="n">members</span><span class="o">=</span><span class="n">source_paths</span><span class="p">)</span><span class="w"></span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">is_url</span><span class="p">:</span><span class="w"></span>
 
-<span class="w">        </span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlcleanup</span><span class="p">()</span><span class="w"></span>
-</code></pre></div>
 
-</details>
+
+
+
+
+  
+  
+
+
+
+
+
+
                 
-              
-              
-                
-
-
-              
-            </article>
-          </div>
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
-        
-<footer class="md-footer">
-  
-    <div class="md-footer-nav">
-      <nav class="md-footer-nav__inner md-grid">
-        
-          <a href="../../xarray/" title="Xarray" class="md-flex md-footer-nav__link md-footer-nav__link--prev" rel="prev">
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
-            </div>
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Previous
-                </span>
-                Xarray
-              </span>
-            </div>
-          </a>
-        
-        
-          <a href="../caching/" title="Caching" class="md-flex md-footer-nav__link md-footer-nav__link--next" rel="next">
-            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
-              <span class="md-flex__ellipsis">
-                <span class="md-footer-nav__direction">
-                  Next
-                </span>
-                Caching
-              </span>
-            </div>
-            <div class="md-flex__cell md-flex__cell--shrink">
-              <i class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
-            </div>
-          </a>
-        
-      </nav>
-    </div>
+        <footer class="md-footer">
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-footer-copyright">
-        
-        Powered by
-        <a href="http://timothycrosley.github.io/portray">portray.</a>
-        You too can
-        <a href="http://timothycrosley.github.io/portray">
-          portray</a>
-        your Python project well using automatic documentation.
-      </div>
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
-    <script id="__config" type="application/json">{"base": "../../../..", "features": [], "translations": {"clipboard.copy": "Copy to clipboard", "clipboard.copied": "Copied to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.placeholder": "Type to start searching", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "search": "../../../../assets/javascripts/workers/search.f8263e09.min.js", "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.4fc53ad4.min.js"></script>
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":[],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
