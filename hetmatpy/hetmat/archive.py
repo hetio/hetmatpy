@@ -30,9 +30,9 @@ def create_hetmat_archive(hetmat, destination_path=None):
 def create_archive_by_globs(
     destination_path,
     root_directory,
-    include_globs=[],
-    exclude_globs=[],
-    include_paths=[],
+    include_globs=(),
+    exclude_globs=(),
+    include_paths=(),
     **kwargs,
 ):
     """

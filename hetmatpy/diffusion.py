@@ -16,7 +16,7 @@ def diffusion_step(matrix, row_damping=0, column_damping=0):
     not be modified in place.
 
     Parameters
-    ==========
+    ----------
     matrix : numpy.ndarray
         adjacency matrix for a given metaedge, where the source nodes are
         rows and the target nodes are columns
@@ -26,7 +26,7 @@ def diffusion_step(matrix, row_damping=0, column_damping=0):
         exponent to use in scaling each node's column by its column-sum
 
     Returns
-    =======
+    -------
     numpy.ndarray
         Normalized matrix with dtype.float64.
     """
@@ -51,7 +51,7 @@ def diffuse(graph, metapath, source_node_weights, column_damping=0, row_damping=
     Performs diffusion from the specified source nodes.
 
     Parameters
-    ==========
+    ----------
     graph : hetnetpy.hetnet.Graph
         graph to extract adjacency matrices along
     metapath : hetnetpy.hetnet.MetaPath

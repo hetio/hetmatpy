@@ -305,10 +305,8 @@ def categorize(metapath):
             assert repeats_only[1] == repeats_only[2]
             return "BAAB"
         else:
-            assert (
-                repeats_only[0] == repeats_only[2]
-                and repeats_only[1] == repeats_only[3]
-            )
+            assert repeats_only[0] == repeats_only[2]
+            assert repeats_only[1] == repeats_only[3]
             return "BABA"
     elif len(repeats_only) == 5 and max(map(len, grouped)) == 3:
         if repeats_only[0] == repeats_only[-1]:
@@ -340,10 +338,10 @@ def categorize(metapath):
 
         if len(metanodes) > 4:
             logging.info(
-                f"{metapath}: Complex metapaths of length > 4 are not yet " f"supported"
+                f"{metapath}: Complex metapaths of length > 4 are not yet supported"
             )
             return "other"
-        assert False
+        raise AssertionError
 
 
 def get_segments(metagraph, metapath):

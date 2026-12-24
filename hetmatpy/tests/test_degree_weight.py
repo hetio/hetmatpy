@@ -766,7 +766,7 @@ def get_baba_matrices(metapath):
 
 @pytest.mark.parametrize(
     "m_path",
-    (
+    [
         "GaDaGaD",
         "DaGaDaG",
         "DlTlDlT",
@@ -777,7 +777,7 @@ def get_baba_matrices(metapath):
         "GeTlDaGaD",
         "GaDaGeTlD",
         "TlDaGaDaG",
-    ),
+    ],
 )
 def test__dwpc_baba(m_path):
     graph = get_graph("disease-gene-example")
@@ -870,7 +870,6 @@ def test__dwpc_general_case(length):
         ("CbGiGiGbC", "BAAB"),
         ("CbGbCbGbC", "other"),
         ("CrCbGiGbC", "other"),
-        ("CrCbGbCbG", "other"),
         ("CbGaDaGeAlD", "BABA"),  # ABCBDC
         ("AlDaGiG", "short_repeat"),  # ABCC
         ("AeGaDaGiG", "short_repeat"),  # ABCB
@@ -880,8 +879,6 @@ def test__dwpc_general_case(length):
         ("DlAuGcGpBPpGaDlA", "other"),  # ABCCDCAB
         ("CrCbGiGaDrD", "disjoint"),  # AABBCC
         ("SEcCpDaGeAeGaDtC", "BAAB"),
-        ("CbGiGiGbC", "BAAB"),
-        ("CbGbCbGbC", "other"),
     ],
 )  # ABABA
 def test_categorize(metapath, solution):
@@ -1078,23 +1075,18 @@ def test_get_segments(metapath, solution):
     ],
 )
 def test_dwpc(metapath, expected, dense_threshold):
-    if expected is not None:
-        expected = numpy.array(expected, dtype=numpy.float64)
+    expected = numpy.array(expected, dtype=numpy.float64)
 
     graph = get_graph("disease-gene-example")
     metapath = graph.metagraph.metapath_from_abbrev(metapath)
-    if expected is None:
-        with pytest.raises(Exception):
-            dwpc(graph, metapath, damping=0.5, dense_threshold=dense_threshold)
+    row, col, dwpc_matrix = dwpc(
+        graph, metapath, damping=0.5, dense_threshold=dense_threshold
+    )
+    assert abs(expected - dwpc_matrix).max() == pytest.approx(0, abs=1e-7)
+    if dense_threshold == 1:
+        assert sparse.issparse(dwpc_matrix)
     else:
-        row, col, dwpc_matrix = dwpc(
-            graph, metapath, damping=0.5, dense_threshold=dense_threshold
-        )
-        assert abs(expected - dwpc_matrix).max() == pytest.approx(0, abs=1e-7)
-        if dense_threshold == 1:
-            assert sparse.issparse(dwpc_matrix)
-        else:
-            assert not sparse.issparse(dwpc_matrix)
+        assert not sparse.issparse(dwpc_matrix)
 
 
 @pytest.mark.parametrize(
