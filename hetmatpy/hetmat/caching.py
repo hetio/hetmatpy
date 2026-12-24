@@ -178,7 +178,7 @@ def get_matrix_size(matrix):
         or scipy.sparse.isspmatrix_bsr(matrix)
     ):
         return matrix.data.nbytes + matrix.indptr.nbytes + matrix.indices.nbytes
-    if scipy.sparse.isparse(matrix):
+    if scipy.sparse.issparse(matrix):
         # Estimate size based on number of nonzeros for remaining sparse types
         return 2 * matrix.nnz * 4 + matrix.data.nbytes
     raise NotImplementedError(
