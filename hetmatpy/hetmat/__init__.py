@@ -244,7 +244,7 @@ class HetMat:
 
     def permute_graph(
         self,
-        num_new_permutations=None,
+        num_new_permutations,
         namer=None,
         start_from=None,
         multiplier=10,
