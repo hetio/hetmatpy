@@ -8,7 +8,10 @@ __pycache__/
 .ipynb_checkpoints
 .cache
 .pytest_cache/
+.ruff_cache/
 .venv/
+uv.lock
+/site
 /build
 /dist
 

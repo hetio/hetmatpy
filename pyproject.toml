@@ -1,12 +1,24 @@
 [build-system]
-requires = ["setuptools>=61", "wheel", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
-# https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+[tool.setuptools_scm]
+# including this section enables version inference
+
 [project]
 name = "hetmatpy"
+maintainers = [{name = "Daniel Himmelstein", email = "daniel.himmelstein@gmail.com"}]
+license = "BSD-2-Clause-Patent"
+license-files = ["LICENSE.md"]
 description = "Matrix implementations for hetnets and path-count-based measures"
-readme = "README.md"
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 keywords = [
     "hetnet",
     "hetmat",
@@ -18,47 +30,81 @@ keywords = [
     "dwpc",
     "numpy",
 ]
-classifiers = [
-    "Intended Audience :: Science/Research",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
-    "Topic :: Scientific/Engineering :: Information Analysis",
-]
-requires-python = ">=3.7"
-license = {file = "LICENSE.md"}
-dynamic = ["version"]
+requires-python = ">=3.10"
 dependencies = [
-    "hetnetpy>=0.3.0",
-    "numpy",
-    "pandas",
-    "scipy",
+    "hetnetpy>=0.3.1",
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
 ]
+dynamic = ["version"]
 
-[project.optional-dependencies]
-dev = [
-    "pre-commit",
-    "portray",
-    "pytest",
-    "xarray",
-]
+[project.readme]
+file = "README.md"
+content-type = "text/markdown; charset=UTF-8"
 
 [project.urls]
-Source = "https://github.com/hetio/hetmatpy"
-Documentation = "https://hetio.github.io/hetmatpy"
-Tracker = "https://github.com/hetio/hetmatpy/issues"
 Homepage = "https://het.io/software/"
+Source = "https://github.com/hetio/hetmatpy"
+Documentation = "https://hetio.github.io/hetmatpy/"
+Tracker = "https://github.com/hetio/hetmatpy/issues"
 Publication = "https://greenelab.github.io/connectivity-search-manuscript/"
 
-[tool.setuptools_scm]
-# enable https://github.com/pypa/setuptools_scm
+[dependency-groups]
+dev = [
+    "prek>=0.5.12",
+    "pytest>=9.2",
+    "ty==1.5.0",
+    "xarray>=2023.1",
+]
+docs = [
+    "mkdocs-api-autonav",
+    "mkdocstrings-python>=2",
+    "zensical>=0.1.7",
+]
 
-# https://pycqa.github.io/isort/docs/configuration/config_files.html
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-line_length = 88
+[tool.uv.dependency-groups]
+docs = {requires-python = ">=3.11"}
 
-[tool.black]
-target-version = ['py37', 'py38', 'py39', 'py310']
+[tool.setuptools]
+packages = ["hetmatpy", "hetmatpy.hetmat"]
+include-package-data = false
+
+[tool.pytest]
+strict = true
+testpaths = ["hetmatpy"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "B",  # flake8-bugbear
+    "E",  # pycodestyle errors
+    "EXE",  # shebangs and executable bits
+    "F",  # pyflakes
+    "I",  # isort
+    "ISC",  # implicit string concatenation
+    "PGH",  # pygrep hooks: no blanket type ignores or noqa
+    "PIE",  # unnecessary statements
+    "PLE",  # pylint errors
+    "PT",  # flake8-pytest-style
+    "RUF",  # ruff
+    "UP",  # pyupgrade
+    "W",  # pycodestyle warnings
+    "YTT",  # sys.version comparisons
+]
+ignore = [
+    "B019",  # HetMat caches its methods on purpose and has clear_caches
+    "B905",  # zip without an explicit strict
+    "E501",  # line too long
+    "PT006",  # comma-separated parametrize names read fine
+    "RUF005",  # list concatenation reads fine
+    "RUF012",  # class-level constants
+    "RUF059",  # (rows, cols, matrix) tuples are often only partly used
+]
+
+[tool.ty.terminal]
+error-on-warning = true
