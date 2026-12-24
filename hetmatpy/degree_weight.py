@@ -313,7 +313,14 @@ def categorize(metapath):
     elif len(repeats_only) == 5 and max(map(len, grouped)) == 3:
         if repeats_only[0] == repeats_only[-1]:
             return "BAAB"
-    elif repeats_only == list(reversed(repeats_only)) and not len(repeats_only) % 2:
+    elif (
+        repeats_only == list(reversed(repeats_only))
+        and not len(repeats_only) % 2
+        # Each metanode outside of the middle group occurs once per side,
+        # which excludes ABAABA and AABBAA
+        and len(repeats_only) - len(grouped[len(grouped) // 2])
+        == 2 * (len(repeated) - 1)
+    ):
         return "BAAB"
     # 6 node paths with 3x2 repeats
     elif len(repeated) == 3 and len(metapath) == 5:
@@ -434,7 +441,17 @@ def get_segments(metagraph, metapath):
         indices = list(zip(simple_repeats, seconds))
         indices = add_head_tail(metapath, indices)
 
-    elif category in ("BAAB", "BABA", "other", "interior_complete_group"):
+    elif category == "interior_complete_group":
+        # BABA where one segment contains an adjacent repeat, eg. ABCCAB.
+        # The category requires that all six nodes are repeats.
+        indices = [
+            i
+            for i, metanode in enumerate(metanodes)
+            if metanode not in metanodes[max(i - 1, 0) : i] + metanodes[i + 1 : i + 2]
+        ]
+        indices = list(itertools.pairwise(indices))
+
+    elif category in ("BAAB", "BABA", "other"):
         nodes = set(metanodes)
         repeat_indices = [
             [i for i, v in enumerate(metanodes) if v == metanode] for metanode in nodes
@@ -462,21 +479,6 @@ def get_segments(metagraph, metapath):
     segments = [metapath[i[0] : i[1]] for i in indices]
     segments = [i for i in segments if i]
     segments = [metagraph.get_metapath(metaedges) for metaedges in segments]
-    # eg: B CC ABA
-    if category == "interior_complete_group":
-        segs = []
-        for i, v in enumerate(segments[:-1]):
-            if segments[i + 1].source() == segments[i + 1].target():
-                edges = v.edges + segments[i + 1].edges + segments[i + 2].edges
-                segs.append(metagraph.get_metapath(edges))
-            elif v.source() == v.target():
-                pass
-            elif segments[i - 1].source() == segments[i - 1].target():
-                pass
-            else:
-                segs.append(v)
-        segs.append(segments[-1])
-        segments = segs
     return segments
 
 
@@ -790,25 +792,25 @@ def _dwpc_baba(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.floa
         graph, seg_azb, damping=damping, dense_threshold=dense_threshold, dtype=dtype
     )
 
-    correction_a = (
-        numpy.diag((axb @ bya).diagonal()) @ azb
-        if not sparse.issparse(axb)
-        else sparse.diags((axb @ bya).diagonal()) @ azb
-    )
-    correction_b = (
-        axb @ numpy.diag((bya @ azb).diagonal())
-        if not sparse.issparse(bya)
-        else axb @ sparse.diags((bya @ azb).diagonal())
-    )
-    correction_c = (
-        axb * bya.T * azb
-        if not sparse.issparse(bya)
-        else (axb.multiply(bya.T)).multiply(azb)
-    )
+    if not all(map(sparse.issparse, (axb, bya, azb))):
+        # Operators differ between sparse and dense matrices, so do not mix them
+        axb, bya, azb = (
+            matrix.toarray() if sparse.issparse(matrix) else matrix
+            for matrix in (axb, bya, azb)
+        )
+
+    if sparse.issparse(axb):
+        correction_a = sparse.diags((axb @ bya).diagonal()) @ azb
+        correction_b = axb @ sparse.diags((bya @ azb).diagonal())
+        correction_c = (axb.multiply(bya.T)).multiply(azb)
+    else:
+        correction_a = numpy.diag((axb @ bya).diagonal()) @ azb
+        correction_b = axb @ numpy.diag((bya @ azb).diagonal())
+        correction_c = axb * bya.T * azb
     # Apply the corrections
     dwpc_matrix = axb @ bya @ azb - correction_a - correction_b + correction_c
-    if seg_axb.source == seg_azb.target:
-        dwpc_matrix = remove_diag(dwpc_matrix)
+    if seg_axb.source() == seg_azb.target():
+        dwpc_matrix = remove_diag(dwpc_matrix, dtype=dtype)
     # Account for possible head and tail segments outside the BABA group
     if seg_cda is not None:
         row_names, cols, cda = dwpc(

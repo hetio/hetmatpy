@@ -879,6 +879,9 @@ def test__dwpc_general_case(length):
         ("DlAuGcGpBPpGaDlA", "other"),  # ABCCDCAB
         ("CrCbGiGaDrD", "disjoint"),  # AABBCC
         ("SEcCpDaGeAeGaDtC", "BAAB"),
+        ("GaDaGiGaDaG", "other"),  # ABAABA
+        ("GiGaDrDaGiG", "other"),  # AABBAA
+        ("CtDtCbGiGaD", "interior_complete_group"),  # ABACCB
     ],
 )  # ABABA
 def test_categorize(metapath, solution):
@@ -923,6 +926,8 @@ def test_categorize(metapath, solution):
         ("CrCbGaDrDaG", "[CrC, CbG, GaDrDaG]"),
         ("CrCbGaDaGaD", "[CrC, CbG, GaDaGaD]"),
         ("DlAeGiGaDlA", "[DlA, AeGiGaD, DlA]"),
+        ("CtDtCbGiGaD", "[CtD, DtC, CbGiGaD]"),  # ABACCB
+        ("CbGiGaDtCtD", "[CbGiGaD, DtC, CtD]"),  # ABBCAC
     ],
 )
 def test_get_segments(metapath, solution):
