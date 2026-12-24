@@ -574,9 +574,10 @@ def _degree_weight(matrix, damping, copy=True, dtype=numpy.float64):
 
 def _dwpc_approx(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.float64):
     """
-    Compute an approximation of DWPC. Only removes the diagonal for the first
-    repeated node, and any disjoint repetitions that follow the last occurrence
-    of the first repeating node.
+    Compute an approximation of DWPC, which is never below the DWPC nor above
+    the DWWC. Ensures that consecutive occurrences of the first repeated
+    metanode are different nodes, and excludes all repeated nodes within the
+    segments between them and after the last one.
 
     Examples
     --------
@@ -591,7 +592,7 @@ def _dwpc_approx(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.fl
     first_repeat = repeated_nodes[0]
     repeated_indices = [i for i, v in enumerate(nodes) if v == first_repeat]
     for i, segment in enumerate(repeated_indices[1:]):
-        rows, cols, dwpc_matrix = dwpc(
+        rows, cols, seg_matrix = dwpc(
             graph,
             metapath[repeated_indices[i] : segment],
             damping=damping,
@@ -600,6 +601,9 @@ def _dwpc_approx(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.fl
         )
         if row_names is None:
             row_names = rows
+            dwpc_matrix = seg_matrix
+        else:
+            dwpc_matrix = dwpc_matrix @ seg_matrix
     # Add head and tail segments, if applicable
     if repeated_indices[0] != 0:
         row_names, _, head_seg = dwwc(

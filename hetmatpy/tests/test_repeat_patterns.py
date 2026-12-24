@@ -13,7 +13,7 @@ import numpy
 import pytest
 import scipy.sparse
 
-from hetmatpy.degree_weight import categorize, dwpc
+from hetmatpy.degree_weight import _dwpc_approx, categorize, dwpc, dwwc
 
 # Differing node counts ensure that misaligned matrices raise errors.
 # Five A nodes allow paths through five distinct A nodes.
@@ -96,3 +96,21 @@ def test_dwpc_matches_traversal(abbreviation):
             matrix = matrix.toarray()
         assert type(matrix) is numpy.ndarray
         assert matrix == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "abbreviation", [*get_patterns(4), "AxAyBxByAxA", "AxByAxAyBxA"]
+)
+def test_dwpc_approx_bounds(abbreviation):
+    """
+    The approximation ignores some repeated nodes, but not any edges, so it is
+    between the exact value and the DWWC for every pair of nodes.
+    """
+    graph = get_pattern_graph()
+    metapath = graph.metagraph.metapath_from_abbrev(abbreviation)
+    if categorize(metapath) == "no_repeats":
+        pytest.skip("no repeated metanodes to approximate")
+    _, _, approx = _dwpc_approx(graph, metapath, damping=0.4)
+    _, _, upper = dwwc(graph, metapath, damping=0.4)
+    assert (traverse(graph, metapath, damping=0.4) <= approx + 1e-9).all()
+    assert (approx <= upper + 1e-9).all()

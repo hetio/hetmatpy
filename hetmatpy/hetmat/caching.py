@@ -49,7 +49,8 @@ def path_count_cache(metric):
 
                     arguments["dwwc_method"] = default_dwwc_method
                 row_names, col_names, matrix = user_function(**arguments)
-            if supports_cache:
+            # Exact and approximate results share a cache key, so only store exact
+            if supports_cache and not arguments.get("approx_ok"):
                 runtime = time.perf_counter() - start
                 graph.path_counts_cache.set(**cache_key, matrix=matrix, runtime=runtime)
             return row_names, col_names, matrix
