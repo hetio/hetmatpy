@@ -1,0 +1,19 @@
+# https://zensical.org/docs/
+[project]
+site_name = "hetmatpy"
+site_description = "Matrix implementations for hetnets and path-count-based measures"
+site_url = "https://hetio.github.io/hetmatpy/"
+repo_url = "https://github.com/hetio/hetmatpy"
+repo_name = "hetio/hetmatpy"
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]
+options.docstring_style = "numpy"
+
+# create a reference page for each module
+[project.plugins.api-autonav]
+modules = ["hetmatpy"]
+exclude = ["re:.*tests.*"]
