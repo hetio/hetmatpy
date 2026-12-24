@@ -803,14 +803,19 @@ def _dwpc_baba(graph, metapath, damping=0.5, dense_threshold=0, dtype=numpy.floa
             for matrix in (axb, bya, azb)
         )
 
+    # Sum elementwise products to get the diagonals of axb @ bya and bya @ azb
+    # without creating square matrices, which can be much larger than the result
     if sparse.issparse(axb):
-        correction_a = sparse.diags((axb @ bya).diagonal()) @ azb
-        correction_b = axb @ sparse.diags((bya @ azb).diagonal())
-        correction_c = (axb.multiply(bya.T)).multiply(azb)
+        axb_bya = axb.multiply(bya.T)
+        bya_azb = azb.multiply(bya.T)
+        correction_a = sparse.diags(numpy.asarray(axb_bya.sum(axis=1)).ravel()) @ azb
+        correction_b = axb @ sparse.diags(numpy.asarray(bya_azb.sum(axis=0)).ravel())
+        correction_c = axb_bya.multiply(azb)
     else:
-        correction_a = numpy.diag((axb @ bya).diagonal()) @ azb
-        correction_b = axb @ numpy.diag((bya @ azb).diagonal())
-        correction_c = axb * bya.T * azb
+        axb_bya = axb * bya.T
+        correction_a = axb_bya.sum(axis=1, keepdims=True) * azb
+        correction_b = axb * (azb * bya.T).sum(axis=0, keepdims=True)
+        correction_c = axb_bya * azb
     # Apply the corrections
     dwpc_matrix = axb @ bya @ azb - correction_a - correction_b + correction_c
     if seg_axb.source() == seg_azb.target():
